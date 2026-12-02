@@ -95,6 +95,25 @@
       "differencePct": -10.461538461538467,
       "severity": "critical-7",
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:GVR~date:2026-11-02&size=10"
+    },
+    {
+      "id": "risk-stop-HDB-2026-12-02",
+      "kind": "eod-midpoint-stop",
+      "ticker": "HDB",
+      "date": "2026-12-02",
+      "zoneApprovedOn": "2026-10-12",
+      "policyVersion": "eod-midpoint-stop-v1",
+      "zoneLow": 22000,
+      "zoneHigh": 22800,
+      "midpoint": 22400,
+      "stopPercent": 5,
+      "criticalPercent": 7,
+      "stopReference": 21280,
+      "close": 21200,
+      "changePct": -0.7026,
+      "differencePct": -5.35714285714286,
+      "severity": "stop-5",
+      "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:HDB~date:2026-12-02&size=10"
     }
   ]
 }
