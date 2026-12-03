@@ -19,3 +19,9 @@
 - Read-only Chrome public-page smoke at desktop 1366 and mobile 390; verify selected latest date and headline, archive order, previous entry navigation and return, sources panel, semantic spans and runtime JS errors. Does not replace full cross-browser layout QA or source verification.
 
 - Run 47060198141 passed all 22 unit tests but failed the live fingerprint gate while Pages run 47060084858 was still deploying. Pages later succeeded. Replace the short three-attempt retry with a bounded twelve-attempt check at ten-second intervals; log every mismatch, never mark a persistent mismatch successful. Two tests cover propagation and persistent failure. No production edits in this commit.
+
+## Fourth audit — pre-publication safety
+- Use the same archive loader in the production audit and the freshness watchdog. Reject unimported daily modules, duplicate imports and cross-module changes/removals of entries since 2026-12-01. Legacy historical overrides are intentionally retained.
+- Run strict renderer-shape validation on present recent entries before publication; an absent current brief alone does not block verified EOD price updates. The scheduled watchdog continues to detect missing dates.
+- Require safe HTTPS source URLs without embedded credentials or a site-relative reports PDF path. URL validity does not certify source accuracy or availability.
+- Add eight regression cases; no layout, price or editorial content changes.

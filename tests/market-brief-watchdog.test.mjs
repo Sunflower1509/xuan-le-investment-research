@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {inspectBrief,assertLiveMarker,assertLiveBundle,assertPublicHtml,sha256,expectedTradingDate,isTradingDay,retryLiveVerification} from "../qa/market-brief-watchdog.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import {inspectBrief,assertLiveMarker,assertLiveBundle,assertPublicHtml,sha256,expectedTradingDate,isTradingDay,retryLiveVerification,isSafeBriefSource,validatePublishedBriefs,loadDailyArchive} from "../qa/market-brief-watchdog.mjs";
 const date="2026-12-02",id="market-view-20261202";
 const data=()=>({meta:{updated:date},marketSession:{date,indices:["VN-INDEX","VN30","HNX-INDEX"].map(code=>({code,close:100})),breadth:{advance:1,decline:1,unchanged:0}},coverage:[{priceDate:date,close:100,changePct:0,volume:1,priceSource:"https://example.com/primary",priceSourceSecondary:"https://example.org/secondary"}]});
 const entry=(day=date)=>({date:day,id:"market-view-"+day.replaceAll("-",""),title:"Tiêu đề",thesis:"Dữ liệu",sentimentLabel:"CHƯA ĐÁNH GIÁ",dataStatus:"Dữ liệu",focus:"Quan sát",brief:{thesis:"Dữ liệu",evidence:[{label:"Chỉ số",signal:"100",detail:"Điểm"},{label:"Thanh khoản",signal:"100",detail:"Tỷ"},{label:"Độ rộng",signal:"1 tăng / 1 giảm",detail:"0 đứng giá; phạm vi nguồn",signalParts:[{text:"1 tăng",tone:"positive"},{text:" / ",tone:"neutral"},{text:"1 giảm",tone:"negative"}],detailParts:[{text:"0 đứng giá",tone:"neutral"},{text:"; phạm vi nguồn",tone:"neutral"}]}],actions:["Quan sát"],dataIntegrity:{label:"Dữ liệu",shortLabel:"EOD"}},metrics:Array.from({length:4},(_,i)=>({label:"Metric "+i,value:"100",change:"0%"})),playbook:["positive","neutral","risk_off"].map(state=>({state,if:"Điều kiện",then:"Diễn biến"})),backdrop:["Dữ liệu"],levels:[{label:"Mốc",value:"100",note:"Nguồn"}],sources:[{label:"Nguồn",url:"https://example.com"}]});
@@ -29,3 +32,20 @@ test("incorrect playbook order is rejected",()=>{const e=entry();e.playbook.reve
 test("missing source URL fails",()=>{const e=entry();delete e.sources[0].url;assert.throws(()=>inspectBrief(data(),daily([e,entry("2026-12-01")])),/BRIEF_RENDER_SCHEMA.*sources/)});
 test("Pages propagation retry succeeds only after the actual check passes",async()=>{let tries=0,waits=0;const result=await retryLiveVerification(()=>{if(++tries<4)throw new Error("BRIEF_LIVE_CACHE_FINGERPRINT_MISMATCH");return "verified";},{attempts:5,waitMs:0,sleep:async()=>{waits++;}});assert.equal(result,"verified");assert.equal(tries,4);assert.equal(waits,3);});
 test("persistent Pages mismatch remains a hard failure after bounded retries",async()=>{let tries=0;await assert.rejects(()=>retryLiveVerification(()=>{tries++;throw new Error("BRIEF_LIVE_BUNDLE_HASH_MISMATCH");},{attempts:3,waitMs:0,sleep:async()=>{}}),/BRIEF_LIVE_BUNDLE_HASH_MISMATCH/);assert.equal(tries,3);});
+
+test("publication gate accepts missing research without blocking EOD",()=>assert.doesNotThrow(()=>validatePublishedBriefs(daily([entry("2026-12-01")],"2026-12-01"))));
+test("publication gate rejects malformed existing research",()=>{const e=entry();delete e.metrics;assert.throws(()=>validatePublishedBriefs(daily([e])),/BRIEF_RENDER_SCHEMA.*metrics/)});
+test("source URLs reject unsafe schemes, credentials and path traversal",()=>{for(const value of ["javascript:alert(1)","http://example.com","//example.com/a","https://a:b@example.com","reports/../secret.pdf"," reports/a.pdf","https://example.com/\n"])assert.equal(isSafeBriefSource(value),false,value);assert.equal(isSafeBriefSource("https://example.com/report?q=1"),true);assert.equal(isSafeBriefSource("reports/ACB_2026-12-01.pdf"),true)});
+test("unsafe source is rejected by publication gate",()=>{const e=entry();e.sources[0].url="javascript:alert(1)";assert.throws(()=>validatePublishedBriefs(daily([e])),/BRIEF_RENDER_SCHEMA.*sources/)});
+function archiveFixture(t,modules,imports){
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"brief-modules-"));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ fs.mkdirSync(path.join(root,"src/data"),{recursive:true});
+ fs.writeFileSync(path.join(root,"src/index.js"),imports.map(name=>'import "./data/'+name+'";').join("\n"));
+ for(const [name,body] of Object.entries(modules))fs.writeFileSync(path.join(root,"src/data",name),body);
+ return root;
+}
+const baseModule="window.DAILY_MARKET_INSIGHTS={updated:'2026-12-01',entries:[{date:'2026-12-01',id:'market-view-20261201',title:'original'}]};";
+test("unimported daily module cannot silently disappear",t=>{const root=archiveFixture(t,{"daily-insights.js":baseModule,"daily-insights-20261202.js":""},["daily-insights.js"]);assert.throws(()=>loadDailyArchive(root),/BRIEF_UNIMPORTED_MODULE/);});
+test("duplicate import is rejected",t=>{const root=archiveFixture(t,{"daily-insights.js":baseModule},["daily-insights.js","daily-insights.js"]);assert.throws(()=>loadDailyArchive(root),/BRIEF_IMPORTS_INVALID/);});
+test("a later module cannot replace or erase recent published content",t=>{const root=archiveFixture(t,{"daily-insights.js":baseModule,"daily-insights-20261202.js":"window.DAILY_MARKET_INSIGHTS.entries[0].title='changed';"},["daily-insights.js","daily-insights-20261202.js"]);assert.throws(()=>loadDailyArchive(root),/BRIEF_MODULE_OVERWRITE/);});
+test("appending a new module preserves recent history",t=>{const root=archiveFixture(t,{"daily-insights.js":baseModule,"daily-insights-20261202.js":"window.DAILY_MARKET_INSIGHTS.entries.unshift({date:'2026-12-02',id:'market-view-20261202'});"},["daily-insights.js","daily-insights-20261202.js"]);assert.equal(loadDailyArchive(root).entries.length,2);});

@@ -8,6 +8,7 @@ import { projectTradeLedger } from "../src/scripts/trade-ledger.mjs";
 import { parseActionTrigger } from "../src/scripts/action-trigger.mjs";
 import { validateDailyPlaybookPolicy } from "../src/scripts/daily-market-policy.mjs";
 import { validateMarketDecisionBrief } from "../src/scripts/market-decision-brief.mjs";
+import { loadDailyArchive, validatePublishedBriefs } from "../qa/market-brief-watchdog.mjs";
 import { REFERENCE_PORTFOLIO } from "../src/data/reference-portfolio.mjs";
 import { planReferencePortfolioExits } from "../src/scripts/reference-portfolio-core.mjs";
 import { INDIVIDUAL_RECOMMENDATIONS } from "../src/data/individual-recommendations.mjs";
@@ -42,19 +43,7 @@ const loadWindowData = (relativePath, key) => {
   vm.runInNewContext(readText(relativePath), context, { filename: relativePath });
   return context.window[key];
 };
-const loadDailyRuntimeData = () => {
-  const entryModule = readText("src/index.js");
-  const imports = [...entryModule.matchAll(/^import\s+["']\.\/data\/(daily-insights[^"']*\.js)["'];?$/gm)]
-    .map((match) => `src/data/${match[1]}`);
-  if (!imports.length || imports[0] !== "src/data/daily-insights.js") {
-    throw new Error("Không xác định được chuỗi DAILY_MARKET_INSIGHTS theo runtime import.");
-  }
-  const context = { window: {} };
-  imports.forEach((relativePath) => {
-    vm.runInNewContext(readText(relativePath), context, { filename: relativePath });
-  });
-  return context.window.DAILY_MARKET_INSIGHTS;
-};
+const loadDailyRuntimeData = () => loadDailyArchive(root);
 const assertUnique = (values, scope) => {
   const seen = new Set();
   values.forEach((value) => {
@@ -253,6 +242,7 @@ if (!daily || typeof daily !== "object") {
   if (latestEntryDate && daily.updated !== latestEntryDate) {
     fail("Nhận định ngày", `updated ${daily.updated || "trống"} không khớp bản mới nhất ${latestEntryDate}`);
   }
+  try { validatePublishedBriefs(daily); } catch (error) { fail("Nhận định trước triển khai", error.message); }
   entries.forEach((entry) => {
     const scope = `Nhận định ${entry.date || entry.id || "không rõ"}`;
     if (!isIsoDate(entry.date) || !entry.title || !entry.thesis) fail(scope, "thiếu ngày, tiêu đề hoặc luận điểm chính");

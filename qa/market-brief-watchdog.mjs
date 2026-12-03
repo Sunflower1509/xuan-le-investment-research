@@ -29,6 +29,14 @@ export function expectedTradingDate(now=new Date()){
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
 const list=(x,n)=>Array.isArray(x)&&x.length>=n;
 const semanticParts=(parts,raw)=>Array.isArray(parts)&&parts.length>=2&&parts.every(p=>typeof p?.text==="string"&&["positive","negative","neutral","warning"].includes(p.tone))&&parts.map(p=>p.text).join("")===raw;
+export function isSafeBriefSource(value){
+  if(!nonempty(value)||value!==value.trim()||/[\u0000-\u001f\u007f\\]/.test(value))return false;
+  if(/^https:\/\//i.test(value)){
+    try{const url=new URL(value);return url.protocol==="https:"&&Boolean(url.hostname)&&!url.username&&!url.password;}catch{return false;}
+  }
+  // Allow existing site-relative PDF reports only, never arbitrary paths or protocols.
+  return /^reports\/[a-z0-9_-]+\.pdf$/i.test(value);
+}
 export function validateRenderedBriefShape(e){
   const fail=field=>{throw new Error("BRIEF_RENDER_SCHEMA: "+e.date+" "+field);};
   if(e.id!=="market-view-"+e.date.replaceAll("-",""))fail("id");
@@ -42,7 +50,7 @@ export function validateRenderedBriefShape(e){
   if(!list(e.playbook,3)||e.playbook.length!==3||e.playbook.map(x=>x?.state).join("|")!=="positive|neutral|risk_off"||!e.playbook.every(x=>nonempty(x.if)&&nonempty(x.then)))fail("playbook");
   if(!list(e.backdrop,1)||!e.backdrop.every(nonempty))fail("backdrop");
   if(!list(e.levels,1)||!e.levels.every(x=>nonempty(x?.label)&&nonempty(x.value)&&nonempty(x.note)))fail("levels");
-  if(!list(e.sources,1)||!e.sources.every(x=>nonempty(x?.label)&&nonempty(x.url)))fail("sources");
+  if(!list(e.sources,1)||!e.sources.every(x=>nonempty(x?.label)&&isSafeBriefSource(x.url)))fail("sources");
 }
 export function inspectBrief(data,daily,{expected=data?.meta?.updated,gapStart=GAP_START}={}){
   const target=data?.meta?.updated;
@@ -86,14 +94,31 @@ export function assertPublicHtml(html,target,expectedHash){
   if(matches.length!==1||matches[0][2]!==expectedHash.slice(0,12))throw new Error("BRIEF_LIVE_CACHE_FINGERPRINT_MISMATCH");
   return matches[0][1];
 }
-export function loadState(root,expected=expectedTradingDate()){
+// Publication gate checks present entries only. Missing research never blocks valid EOD pricing.
+export function validatePublishedBriefs(daily,{baseline=GAP_START}={}){
+  if(!Array.isArray(daily?.entries))throw new Error("BRIEF_ARCHIVE_EMPTY");
+  for(const e of daily.entries)if(iso(e?.date)&&e.date>=baseline)validateRenderedBriefShape(e);
+}
+export function loadDailyArchive(root,{baseline=GAP_START}={}){
   const read=p=>fs.readFileSync(path.join(root,p),"utf8");
-  const ctx={window:{}};
-  vm.runInNewContext(read("src/data/research-data.js"),ctx,{filename:"research-data.js",timeout:5000});
   const imports=[...read("src/index.js").matchAll(/^import\s+["']\.\/data\/(daily-insights[^"']*\.js)["'];?$/gm)].map(m=>m[1]);
   if(imports[0]!=="daily-insights.js"||new Set(imports).size!==imports.length)throw new Error("BRIEF_IMPORTS_INVALID");
-  for(const name of imports)vm.runInNewContext(read("src/data/"+name),ctx,{filename:name,timeout:5000});
-  return inspectBrief(ctx.window.RESEARCH_DATA,ctx.window.DAILY_MARKET_INSIGHTS,{expected});
+  const files=fs.readdirSync(path.join(root,"src/data"),{withFileTypes:true}).filter(e=>e.isFile()&&/^daily-insights(?:-[^/]+)?\.js$/.test(e.name)).map(e=>e.name);
+  const orphan=files.filter(name=>!imports.includes(name));
+  if(orphan.length)throw new Error("BRIEF_UNIMPORTED_MODULE: "+orphan.sort().join(", "));
+  const ctx={window:{}};
+  for(const name of imports){
+    const before=new Map((ctx.window.DAILY_MARKET_INSIGHTS?.entries||[]).filter(e=>iso(e?.date)&&e.date>=baseline).map(e=>[e.date,JSON.stringify(e)]));
+    vm.runInNewContext(read("src/data/"+name),ctx,{filename:name,timeout:5000});
+    const after=new Map((ctx.window.DAILY_MARKET_INSIGHTS?.entries||[]).map(e=>[e.date,JSON.stringify(e)]));
+    for(const [day,content] of before)if(after.get(day)!==content)throw new Error("BRIEF_MODULE_OVERWRITE: "+day+" by "+name);
+  }
+  return ctx.window.DAILY_MARKET_INSIGHTS;
+}
+export function loadState(root,expected=expectedTradingDate()){
+  const ctx={window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(root,"src/data/research-data.js"),"utf8"),ctx,{filename:"research-data.js",timeout:5000});
+  return inspectBrief(ctx.window.RESEARCH_DATA,loadDailyArchive(root),{expected});
 }
 // Allow a bounded CDN/Pages propagation window without ever treating stale content as success.
 export async function retryLiveVerification(check,{attempts=12,waitMs=10000,sleep=ms=>new Promise(r=>setTimeout(r,ms)),onRetry=()=>{}}={}){
