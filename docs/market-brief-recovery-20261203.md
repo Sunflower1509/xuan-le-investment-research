@@ -12,3 +12,8 @@
 - Reuse verified EOD coverage/index/breadth health check, including secondary price source.
 - Build expected JS independently using pinned production esbuild; check public EOD date, staged HTML fingerprint and exact SHA-256 of the actual referenced JS. This does not verify editorial quality or browser rendering; transient races may require a fresh run.
 - Read-only watchdog; no production layout, data, deployment logic, or schedule changes. Do not republish unverified market information to satisfy freshness.
+
+## Third audit — renderer contract and live interaction
+- Add strict renderer-shape checks for each entry since 2026-12-01, including exact semantic text reconstruction for breadth, required metrics, playbook, backdrop, levels and sources. Existing archive before the recovery baseline is not retroactively judged by this schema.
+- Restore missing breadth semantic-part metadata in the 01/12 and 02/12 entries; no editorial text, numerical values or layout changed.
+- Read-only Chrome public-page smoke at desktop 1366 and mobile 390; verify selected latest date and headline, archive order, previous entry navigation and return, sources panel, semantic spans and runtime JS errors. Does not replace full cross-browser layout QA or source verification.

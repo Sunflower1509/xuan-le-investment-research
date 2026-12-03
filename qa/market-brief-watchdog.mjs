@@ -26,6 +26,24 @@ export function expectedTradingDate(now=new Date()){
   while(!isTradingDay(target))target=shift(target,-1);
   return target;
 }
+const nonempty=x=>typeof x==="string"&&x.trim().length>0;
+const list=(x,n)=>Array.isArray(x)&&x.length>=n;
+const semanticParts=(parts,raw)=>Array.isArray(parts)&&parts.length>=2&&parts.every(p=>typeof p?.text==="string"&&["positive","negative","neutral","warning"].includes(p.tone))&&parts.map(p=>p.text).join("")===raw;
+export function validateRenderedBriefShape(e){
+  const fail=field=>{throw new Error("BRIEF_RENDER_SCHEMA: "+e.date+" "+field);};
+  if(e.id!=="market-view-"+e.date.replaceAll("-",""))fail("id");
+  for(const key of ["title","thesis","sentimentLabel","dataStatus","focus"])if(!nonempty(e[key]))fail(key);
+  const b=e.brief;
+  if(!b||!nonempty(b.thesis)||!list(b.evidence,3)||b.evidence.length!==3||!list(b.actions,1)||!b.actions.every(nonempty)||!nonempty(b.dataIntegrity?.label)||!nonempty(b.dataIntegrity?.shortLabel))fail("brief");
+  if(!b.evidence.every(x=>nonempty(x?.label)&&nonempty(x.signal)&&nonempty(x.detail)))fail("evidence");
+  const breadth=b.evidence.find(x=>/độ rộng/i.test(x.label));
+  if(!breadth||!semanticParts(breadth.signalParts,breadth.signal)||!semanticParts(breadth.detailParts,breadth.detail))fail("breadth semantic parts");
+  if(!list(e.metrics,4)||e.metrics.length!==4||!e.metrics.every(x=>nonempty(x?.label)&&nonempty(x.value)&&nonempty(x.change)))fail("metrics");
+  if(!list(e.playbook,3)||e.playbook.length!==3||e.playbook.map(x=>x?.state).join("|")!=="positive|neutral|risk_off"||!e.playbook.every(x=>nonempty(x.if)&&nonempty(x.then)))fail("playbook");
+  if(!list(e.backdrop,1)||!e.backdrop.every(nonempty))fail("backdrop");
+  if(!list(e.levels,1)||!e.levels.every(x=>nonempty(x?.label)&&nonempty(x.value)&&nonempty(x.note)))fail("levels");
+  if(!list(e.sources,1)||!e.sources.every(x=>nonempty(x?.label)&&nonempty(x.url)))fail("sources");
+}
 export function inspectBrief(data,daily,{expected=data?.meta?.updated,gapStart=GAP_START}={}){
   const target=data?.meta?.updated;
   if(!iso(expected)||!iso(target)||data?.marketSession?.date!==target)throw new Error("EOD_DATE_NOT_LOCKED");
@@ -47,6 +65,7 @@ export function inspectBrief(data,daily,{expected=data?.meta?.updated,gapStart=G
   const missing=[];
   for(let d=gapStart;d<=target;d=shift(d,1))if(isTradingDay(d)&&!dates.has(d))missing.push(d);
   if(missing.length)throw new Error("BRIEF_ARCHIVE_GAP: "+missing.join(", "));
+  for(const e of daily.entries)if(e.date>=gapStart&&e.date<=target)validateRenderedBriefShape(e);
   const entry=daily.entries.find(e=>e.date===target);
   const id="market-view-"+target.replaceAll("-","");
   if(entry.id!==id||!entry.title?.trim()||!entry.thesis?.trim()||!Array.isArray(entry.sources)||!entry.sources.length)

@@ -6,6 +6,7 @@ on:
       - ".github/workflows/market-brief-watchdog.yml"
       - "qa/market-brief-watchdog.mjs"
       - "tests/market-brief-watchdog.test.mjs"
+      - "qa/visual/market-brief-live.mjs"
   schedule:
     - cron: "37 11 * * 1-5" # 18:37 Vietnam
     - cron: "17 13 * * 1-5" # 20:17 Vietnam
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   freshness:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -31,3 +32,8 @@ jobs:
         run: npm exec --yes esbuild@0.28.2 -- src/index.js --bundle --minify --target=es2020 --outfile="${RUNNER_TEMP}/market-brief-site.min.js"
       - name: Check calendar, archive continuity, public HTML and exact JS hash
         run: node qa/market-brief-watchdog.mjs --expected-bundle "${RUNNER_TEMP}/market-brief-site.min.js"
+      - name: Install locked browser test dependencies
+        working-directory: qa/visual
+        run: npm ci --no-audit --no-fund
+      - name: Check public rendering and archive interaction on desktop and mobile
+        run: node qa/visual/market-brief-live.mjs
