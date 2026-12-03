@@ -43,6 +43,7 @@ const loadWindowData = (relativePath, key) => {
   vm.runInNewContext(readText(relativePath), context, { filename: relativePath });
   return context.window[key];
 };
+// Shared loader follows src/index.js imports, rejects missing daily modules and protects recent archive history.
 const loadDailyRuntimeData = () => loadDailyArchive(root);
 const assertUnique = (values, scope) => {
   const seen = new Set();

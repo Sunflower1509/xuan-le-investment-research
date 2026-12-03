@@ -25,3 +25,5 @@
 - Run strict renderer-shape validation on present recent entries before publication; an absent current brief alone does not block verified EOD price updates. The scheduled watchdog continues to detect missing dates.
 - Require safe HTTPS source URLs without embedded credentials or a site-relative reports PDF path. URL validity does not certify source accuracy or availability.
 - Add eight regression cases; no layout, price or editorial content changes.
+
+- Initial production test run 47061864968 detected a stale static assertion in ops-hygiene.test.mjs after extracting the loader. The assertion now checks the production hook and shared loader together, preserving and extending the original checks. No validation was disabled.

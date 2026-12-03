@@ -79,9 +79,14 @@ test("EOD watchdog skips closed sessions and duplicate recovery dispatches", () 
 
 test("site audit follows the exact daily runtime import chain and verifies first-paint dates", () => {
   const audit = read("scripts/audit-site.mjs");
-  assert.match(audit, /const loadDailyRuntimeData = \(\) =>/);
-  assert.match(audit, /src\/index\.js/);
-  assert.match(audit, /daily-insights/);
+  const loader = read("qa/market-brief-watchdog.mjs");
+  assert.match(audit, /const loadDailyRuntimeData = \(\) => loadDailyArchive\(root\)/);
+  assert.match(audit, /validatePublishedBriefs\(daily\)/);
+  assert.match(loader, /export function loadDailyArchive\(/);
+  assert.match(loader, /src\/index\.js/);
+  assert.match(loader, /daily-insights/);
+  assert.match(loader, /BRIEF_UNIMPORTED_MODULE/);
+  assert.match(loader, /BRIEF_MODULE_OVERWRITE/);
   assert.match(audit, /latestEntryDate/);
   assert.match(audit, /validateMarketDecisionBrief/);
   assert.match(audit, /coverage-eod-label/);
