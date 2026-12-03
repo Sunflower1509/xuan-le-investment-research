@@ -95,6 +95,14 @@ export function loadState(root,expected=expectedTradingDate()){
   for(const name of imports)vm.runInNewContext(read("src/data/"+name),ctx,{filename:name,timeout:5000});
   return inspectBrief(ctx.window.RESEARCH_DATA,ctx.window.DAILY_MARKET_INSIGHTS,{expected});
 }
+// Allow a bounded CDN/Pages propagation window without ever treating stale content as success.
+export async function retryLiveVerification(check,{attempts=12,waitMs=10000,sleep=ms=>new Promise(r=>setTimeout(r,ms)),onRetry=()=>{}}={}){
+  if(!Number.isInteger(attempts)||attempts<1||!Number.isFinite(waitMs)||waitMs<0)throw new Error("BRIEF_RETRY_CONFIG_INVALID");
+  for(let i=0;i<attempts;i++){
+    try{return await check(i);}
+    catch(error){if(i+1===attempts)throw error;onRetry(error,i+1,attempts);await sleep(waitMs);}
+  }
+}
 async function main(){
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
   const state=loadState(root);
@@ -102,9 +110,7 @@ async function main(){
   if(arg<0||!process.argv[arg+1])throw new Error("BRIEF_EXPECTED_BUNDLE_REQUIRED");
   const hash=sha256(fs.readFileSync(process.argv[arg+1]));
   const base="https://sunflower1509.github.io/xuan-le-investment-research/";
-  let last;
-  for(let i=0;i<3;i++){
-    try{
+  await retryLiveVerification(async i=>{
       const url=new URL(base);url.searchParams.set("brief_watchdog",Date.now()+"-"+i);
       const html=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(15000)});
       if(!html.ok)throw new Error("BRIEF_LIVE_HTML_HTTP_"+html.status);
@@ -113,9 +119,6 @@ async function main(){
       if(!response.ok)throw new Error("BRIEF_LIVE_HTTP_"+response.status);
       assertLiveBundle(Buffer.from(await response.arrayBuffer()),hash,state.id);
       console.log(JSON.stringify({ok:true,...state,sha256:hash,gapStart:GAP_START,check:"calendar + verified EOD + archive continuity + public HTML fingerprint + exact JS hash; not editorial or browser rendering validation"}));
-      return;
-    }catch(e){last=e;if(i<2)await new Promise(r=>setTimeout(r,5000));}
-  }
-  throw last;
+  },{onRetry:(error,attempt,total)=>console.warn("BRIEF_LIVE_RETRY "+attempt+"/"+total+": "+error.message)});
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();
