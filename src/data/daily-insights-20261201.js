@@ -36,7 +36,31 @@
         "label": "Độ rộng VNDIRECT",
         "signal": "164 tăng / 127 giảm",
         "detail": "64 mã đứng giá; phạm vi đếm theo VNDIRECT.",
-        "tone": "positive"
+        "tone": "positive",
+        "signalParts": [
+          {
+            "text": "164 tăng",
+            "tone": "positive"
+          },
+          {
+            "text": " / ",
+            "tone": "neutral"
+          },
+          {
+            "text": "127 giảm",
+            "tone": "negative"
+          }
+        ],
+        "detailParts": [
+          {
+            "text": "64 mã đứng giá",
+            "tone": "neutral"
+          },
+          {
+            "text": "; phạm vi đếm theo VNDIRECT.",
+            "tone": "neutral"
+          }
+        ]
       }
     ],
     "actions": [
