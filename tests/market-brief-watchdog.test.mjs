@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { inspectBrief, assertLiveMarker } from "../qa/market-brief-watchdog.mjs";
+const date="2026-12-02", id="market-view-20261202";
+const data=()=>({meta:{updated:date},marketSession:{date},coverage:[{priceDate:date}]});
+const entry=(day=date)=>({date:day,id:"market-view-"+day.replaceAll("-",""),title:"Tiêu đề",thesis:"Dữ liệu",sources:[{url:"https://example.com"}]});
+const daily=(entries=[entry()],updated=date)=>({entries,updated});
+test("current locked date and archive pass",()=>assert.deepEqual(inspectBrief(data(),daily()),{target:date,latest:date,id}));
+test("missing latest brief fails even if old archive valid",()=>assert.throws(()=>inspectBrief(data(),daily([entry("2026-12-01")],"2026-12-01")),/BRIEF_MISSING/));
+test("incomplete EOD fails",()=>assert.throws(()=>inspectBrief({...data(),coverage:[{priceDate:"2026-12-01"}]},daily()),/EOD_COVERAGE_INCOMPLETE/));
+test("duplicate dates fail",()=>assert.throws(()=>inspectBrief(data(),daily([entry(),entry()])),/BRIEF_DUPLICATE/));
+test("future brief fails",()=>assert.throws(()=>inspectBrief(data(),daily([entry("2026-12-03")],"2026-12-03")),/BRIEF_NEWER/));
+test("stale updated marker fails",()=>assert.throws(()=>inspectBrief(data(),daily([entry()],"2026-12-01")),/UPDATED_MISMATCH/));
+test("live marker detects stale bundle",()=>{assert.doesNotThrow(()=>assertLiveMarker('id:"'+id+'"',id));assert.throws(()=>assertLiveMarker('id:"market-view-20261201"',id),/LIVE_MARKER_MISSING/)});

@@ -1,0 +1,31 @@
+name: Daily market brief freshness watchdog
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/market-brief-watchdog.yml"
+      - "qa/market-brief-watchdog.mjs"
+      - "tests/market-brief-watchdog.test.mjs"
+  schedule:
+    - cron: "37 11 * * 1-5" # 18:37 Vietnam
+    - cron: "17 13 * * 1-5" # 20:17 Vietnam
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: market-brief-watchdog
+  cancel-in-progress: false
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Run regression tests
+        run: node --test tests/market-brief-watchdog.test.mjs
+      - name: Check latest locked EOD, archive and public bundle
+        run: node qa/market-brief-watchdog.mjs
