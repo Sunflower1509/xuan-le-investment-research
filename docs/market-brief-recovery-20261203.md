@@ -5,3 +5,10 @@
 - New watchdog read-only: 18:37 and 20:17 Vietnam weekdays; independent of price watchdog. The price watchdog retains responsibility for checking session freshness versus calendar.
 - On BRIEF_MISSING: repair research task and verify source gate; do not fabricate a placeholder. On BRIEF_LIVE_MARKER_MISSING: check Pages runs and recover using existing deploy procedure; verify live hashes. Marker presence is not proof of editorial accuracy or browser rendering.
 - Review task results and watchdog status. No changes to layout, price data, ledger, or existing workflow logic.
+
+## Second audit — hardened freshness checks
+- Compare against the last completed Vietnam trading date, not only the locked date. Calendar is the existing 2026 exchange closure list; unverified years fail explicitly and require an official calendar update before 2027.
+- Detect archive gaps from 2026-12-01 recovery baseline, including historical holes even when latest exists. No claim of completeness before that baseline.
+- Reuse verified EOD coverage/index/breadth health check, including secondary price source.
+- Build expected JS independently using pinned production esbuild; check public EOD date, staged HTML fingerprint and exact SHA-256 of the actual referenced JS. This does not verify editorial quality or browser rendering; transient races may require a fresh run.
+- Read-only watchdog; no production layout, data, deployment logic, or schedule changes. Do not republish unverified market information to satisfy freshness.

@@ -1,63 +1,102 @@
-// Read-only freshness audit: never creates or changes research or quotes.
+// Read-only end-to-end freshness audit. Never creates or changes market content.
 import fs from "node:fs";
 import vm from "node:vm";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { inspectRepositorySession, comparePublicSession } from "../scripts/eod-watchdog-health.mjs";
 
 const iso = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
   Number.isFinite(Date.parse(s+"T00:00:00Z")) &&
   new Date(s+"T00:00:00Z").toISOString().slice(0,10)===s;
-export function inspectBrief(data, daily) {
-  const target = data?.meta?.updated;
-  if (!iso(target) || data?.marketSession?.date !== target) throw new Error("EOD_DATE_NOT_LOCKED");
-  const coverage = data?.coverage;
-  if (!Array.isArray(coverage) || !coverage.length || coverage.some(row=>row?.priceDate!==target))
-    throw new Error("EOD_COVERAGE_INCOMPLETE");
-  if (!Array.isArray(daily?.entries) || !daily.entries.length) throw new Error("BRIEF_ARCHIVE_EMPTY");
-  const dates=new Set(), ids=new Set();
+const HOLIDAYS_2026 = new Set(["2026-01-01","2026-01-02","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-04-27","2026-04-30","2026-05-01","2026-08-31","2026-09-01","2026-09-02","2026-11-24"]);
+const GAP_START="2026-12-01"; // recovery baseline; do not infer older archive completeness
+const shift=(day,n)=>{const d=new Date(day+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+export function isTradingDay(day){
+  if(!iso(day)||!day.startsWith("2026-")) throw new Error("TRADING_CALENDAR_NOT_VERIFIED: "+day);
+  const w=new Date(day+"T12:00:00Z").getUTCDay();
+  return w!==0&&w!==6&&!HOLIDAYS_2026.has(day);
+}
+export function expectedTradingDate(now=new Date()){
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);
+  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+  let target=p.year+"-"+p.month+"-"+p.day;
+  if(!target.startsWith("2026-"))throw new Error("TRADING_CALENDAR_NOT_VERIFIED: "+target);
+  if(Number(p.hour)*60+Number(p.minute)<15*60+15)target=shift(target,-1);
+  while(!isTradingDay(target))target=shift(target,-1);
+  return target;
+}
+export function inspectBrief(data,daily,{expected=data?.meta?.updated,gapStart=GAP_START}={}){
+  const target=data?.meta?.updated;
+  if(!iso(expected)||!iso(target)||data?.marketSession?.date!==target)throw new Error("EOD_DATE_NOT_LOCKED");
+  if(target<expected)throw new Error("EOD_STALE: "+target+" < "+expected);
+  if(target>expected)throw new Error("EOD_NEWER_THAN_EXPECTED: "+target+" > "+expected);
+  if(inspectRepositorySession(data,target).needsEod)throw new Error("EOD_COVERAGE_INCOMPLETE");
+  if(!Array.isArray(daily?.entries)||!daily.entries.length)throw new Error("BRIEF_ARCHIVE_EMPTY");
+  const dates=new Set(),ids=new Set();
   for(const e of daily.entries){
-    if(!iso(e?.date)||typeof e?.id!=="string"||!e.id) throw new Error("BRIEF_INVALID_ENTRY");
-    if(dates.has(e.date)||ids.has(e.id)) throw new Error("BRIEF_DUPLICATE: "+e.date);
+    if(!iso(e?.date)||typeof e?.id!=="string"||!e.id)throw new Error("BRIEF_INVALID_ENTRY");
+    if(dates.has(e.date)||ids.has(e.id))throw new Error("BRIEF_DUPLICATE: "+e.date);
     dates.add(e.date);ids.add(e.id);
   }
   const latest=[...dates].sort().at(-1);
-  if(daily.updated!==latest) throw new Error("BRIEF_ARCHIVE_UPDATED_MISMATCH");
-  if(latest>target) throw new Error("BRIEF_NEWER_THAN_LOCKED_EOD: "+latest+" > "+target);
+  if(daily.updated!==latest)throw new Error("BRIEF_ARCHIVE_UPDATED_MISMATCH");
+  if(latest>target)throw new Error("BRIEF_NEWER_THAN_LOCKED_EOD: "+latest+" > "+target);
+  if(!dates.has(target))throw new Error("BRIEF_MISSING: "+target+" (latest "+latest+")");
+  if(!iso(gapStart))throw new Error("BRIEF_GAP_BASELINE_INVALID");
+  const missing=[];
+  for(let d=gapStart;d<=target;d=shift(d,1))if(isTradingDay(d)&&!dates.has(d))missing.push(d);
+  if(missing.length)throw new Error("BRIEF_ARCHIVE_GAP: "+missing.join(", "));
   const entry=daily.entries.find(e=>e.date===target);
-  if(!entry) throw new Error("BRIEF_MISSING: "+target+" (latest "+latest+")");
-  const expectedId="market-view-"+target.replaceAll("-","");
-  if(entry.id!==expectedId || !entry.title?.trim() || !entry.thesis?.trim() || !entry.sources?.length)
+  const id="market-view-"+target.replaceAll("-","");
+  if(entry.id!==id||!entry.title?.trim()||!entry.thesis?.trim()||!Array.isArray(entry.sources)||!entry.sources.length)
     throw new Error("BRIEF_INCOMPLETE: "+target);
-  return {target,latest,id:expectedId};
+  return {target,latest,id};
 }
-export function assertLiveMarker(bundle,id) {
-  if(!bundle.includes('"'+id+'"')&&!bundle.includes("'"+id+"'")) throw new Error("BRIEF_LIVE_MARKER_MISSING: "+id);
+export function assertLiveMarker(bundle,id){
+  if(!bundle.includes('"'+id+'"')&&!bundle.includes("'"+id+"'"))throw new Error("BRIEF_LIVE_MARKER_MISSING: "+id);
 }
-export function loadState(root) {
+export const sha256=bytes=>crypto.createHash("sha256").update(bytes).digest("hex");
+export function assertLiveBundle(bytes,expectedHash,id){
+  assertLiveMarker(bytes.toString("utf8"),id);
+  if(sha256(bytes)!==expectedHash)throw new Error("BRIEF_LIVE_BUNDLE_HASH_MISMATCH");
+}
+export function assertPublicHtml(html,target,expectedHash){
+  if(comparePublicSession(html,target).needsPages)throw new Error("BRIEF_LIVE_EOD_STALE");
+  const matches=[...html.matchAll(/<script\b[^>]*\bsrc=["'](assets\/js\/site\.min\.js\?v=([a-f0-9]{12}))["'][^>]*>/gi)];
+  if(matches.length!==1||matches[0][2]!==expectedHash.slice(0,12))throw new Error("BRIEF_LIVE_CACHE_FINGERPRINT_MISMATCH");
+  return matches[0][1];
+}
+export function loadState(root,expected=expectedTradingDate()){
   const read=p=>fs.readFileSync(path.join(root,p),"utf8");
   const ctx={window:{}};
   vm.runInNewContext(read("src/data/research-data.js"),ctx,{filename:"research-data.js",timeout:5000});
   const imports=[...read("src/index.js").matchAll(/^import\s+["']\.\/data\/(daily-insights[^"']*\.js)["'];?$/gm)].map(m=>m[1]);
-  if(imports[0]!=="daily-insights.js")throw new Error("BRIEF_IMPORTS_INVALID");
+  if(imports[0]!=="daily-insights.js"||new Set(imports).size!==imports.length)throw new Error("BRIEF_IMPORTS_INVALID");
   for(const name of imports)vm.runInNewContext(read("src/data/"+name),ctx,{filename:name,timeout:5000});
-  return inspectBrief(ctx.window.RESEARCH_DATA,ctx.window.DAILY_MARKET_INSIGHTS);
+  return inspectBrief(ctx.window.RESEARCH_DATA,ctx.window.DAILY_MARKET_INSIGHTS,{expected});
 }
 async function main(){
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
   const state=loadState(root);
+  const arg=process.argv.indexOf("--expected-bundle");
+  if(arg<0||!process.argv[arg+1])throw new Error("BRIEF_EXPECTED_BUNDLE_REQUIRED");
+  const hash=sha256(fs.readFileSync(process.argv[arg+1]));
   const base="https://sunflower1509.github.io/xuan-le-investment-research/";
   let last;
   for(let i=0;i<3;i++){
-    try {
-      const url=new URL("assets/js/site.min.js",base);
-      url.searchParams.set("brief_watchdog",Date.now()+"-"+i);
-      const res=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(15000)});
-      if(!res.ok)throw new Error("BRIEF_LIVE_HTTP_"+res.status);
-      assertLiveMarker(await res.text(),state.id);
-      console.log(JSON.stringify({ok:true,...state,check:"locked EOD + archive + public JS marker (not editorial validation)"}));
+    try{
+      const url=new URL(base);url.searchParams.set("brief_watchdog",Date.now()+"-"+i);
+      const html=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(15000)});
+      if(!html.ok)throw new Error("BRIEF_LIVE_HTML_HTTP_"+html.status);
+      const asset=assertPublicHtml(await html.text(),state.target,hash);
+      const response=await fetch(new URL(asset,base),{cache:"no-store",signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw new Error("BRIEF_LIVE_HTTP_"+response.status);
+      assertLiveBundle(Buffer.from(await response.arrayBuffer()),hash,state.id);
+      console.log(JSON.stringify({ok:true,...state,sha256:hash,gapStart:GAP_START,check:"calendar + verified EOD + archive continuity + public HTML fingerprint + exact JS hash; not editorial or browser rendering validation"}));
       return;
     }catch(e){last=e;if(i<2)await new Promise(r=>setTimeout(r,5000));}
   }
   throw last;
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) await main();
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();

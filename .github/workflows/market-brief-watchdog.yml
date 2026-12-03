@@ -18,7 +18,7 @@ concurrency:
 jobs:
   freshness:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -27,5 +27,7 @@ jobs:
           package-manager-cache: false
       - name: Run regression tests
         run: node --test tests/market-brief-watchdog.test.mjs
-      - name: Check latest locked EOD, archive and public bundle
-        run: node qa/market-brief-watchdog.mjs
+      - name: Rebuild expected JS from current source without publishing
+        run: npm exec --yes esbuild@0.28.2 -- src/index.js --bundle --minify --target=es2020 --outfile="${RUNNER_TEMP}/market-brief-site.min.js"
+      - name: Check calendar, archive continuity, public HTML and exact JS hash
+        run: node qa/market-brief-watchdog.mjs --expected-bundle "${RUNNER_TEMP}/market-brief-site.min.js"
