@@ -23,6 +23,7 @@ import "./data/daily-insights-20261127.js";
 import "./data/daily-insights-20261130.js";
 import "./data/daily-insights-20261201.js";
 import "./data/daily-insights-20261202.js";
+import "./data/daily-insights-20261203.js";
 import "./data/trade-ledger.js";
 import "./scripts/app.js";
 import "./scripts/reference-portfolio.mjs";
