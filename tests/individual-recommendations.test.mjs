@@ -17,6 +17,9 @@ const empty=()=>({schemaVersion:1,events:[]});
 const rows=buildIndividualRows(CONFIG,research,nt2,exits);
 const by=new Map(rows.map(r=>[r.ticker,r]));
 const nearly=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,String(a)+" differs from "+String(b));
+// Fixed synthetic regression fixtures, never production quotes. Keep historical tests independent of rolling EOD OHLC.
+const fixtureResearch=date=>({meta:{updated:date},coverage:CONFIG.entries.filter(e=>e.ticker!=="NT2").map(e=>({ticker:e.ticker,priceDate:date,close:e.zoneHigh,changePct:0,priceSource:"https://example.com/fixture"}))});
+const fixtureNt2=(date,close=23000)=>({schemaVersion:1,ticker:"NT2",priceDate:date,close,open:close,high:close,low:close,changePct:0,volume:0,priceSource:"https://example.com/fixture",priceSourceSecondary:"https://example.org/fixture",verificationStatus:"crosschecked-manual"});
 
 test("Exactly four user-specified technical zones; official NT2 coverage must be linked to the latest valuation",()=>{
   assert.equal(validateIndividualRecommendations(CONFIG),true);
@@ -69,11 +72,9 @@ test("Latest verified EOD preserves independent dated NT2 snapshot and never tre
   assert.ok(validateIndividualExitState(CONFIG,exits));
 });
 test("A -5% close triggers one exclusion; -7% or lower triggers critical severity",()=>{
-  const future=structuredClone(research);
-  future.meta.updated="2026-11-17";
-  for(const q of future.coverage)q.priceDate="2026-11-17";
+  const future=fixtureResearch("2026-11-17");
   future.coverage.find(q=>q.ticker==="POW").close=11637.5;
-  const nextNt2={...nt2,priceDate:"2026-11-17",close:23000,low:22950};
+  const nextNt2=fixtureNt2("2026-11-17");
   const breach=planIndividualExits(CONFIG,future,nextNt2,empty());
   assert.deepEqual(breach.added.map(x=>x.ticker),["POW"]);
   assert.equal(breach.added[0].severity,"stop-5");
@@ -89,15 +90,11 @@ test("A -5% close triggers one exclusion; -7% or lower triggers critical severit
   assert.equal(planIndividualExits(CONFIG,future,nextNt2,severe.nextState).rows.find(x=>x.ticker==="VIX").exclusion.severity,"critical-7");
 });
 test("Never backdate loss events to previous session or compare stale NT2 snapshot",()=>{
-  const historical=structuredClone(research);
-  historical.meta.updated="2026-11-16";
-  for(const q of historical.coverage) q.priceDate="2026-11-16";
+  const historical=fixtureResearch("2026-11-16");
   historical.coverage.find(q=>q.ticker==="SHS").close=11000;
-  assert.equal(planIndividualExits(CONFIG,historical,nt2,empty()).added.length,0);
-  const future=structuredClone(research);
-  future.meta.updated="2026-11-17";
-  for(const q of future.coverage)q.priceDate="2026-11-17";
-  const oldNt2={...nt2,close:19000,low:18900};
+  assert.equal(planIndividualExits(CONFIG,historical,fixtureNt2("2026-11-16"),empty()).added.length,0);
+  const future=fixtureResearch("2026-11-17");
+  const oldNt2=fixtureNt2("2026-11-16",19000);
   const stalePlan=planIndividualExits(CONFIG,future,oldNt2,empty());
   assert.equal(stalePlan.added.some(event=>event.ticker==="NT2"),false, "Stale NT2 cannot create a stop event, while other current-price tickers remain eligible for their real stops");
   const nt2Row=buildIndividualRows(CONFIG,future,oldNt2,empty()).find(x=>x.ticker==="NT2");
@@ -105,16 +102,14 @@ test("Never backdate loss events to previous session or compare stale NT2 snapsh
   assert.equal(nt2Row.deltaPct,null);
 });
 test("Duplicate, retroactive and edited event evidence fails integrity validation",()=>{
-  const future=structuredClone(research);
-  future.meta.updated="2026-11-17";
-  for(const q of future.coverage)q.priceDate="2026-11-17";
+  const future=fixtureResearch("2026-11-17");
   future.coverage.find(q=>q.ticker==="POW").close=11000;
-  const valid=planIndividualExits(CONFIG,future,{...nt2,priceDate:"2026-11-17"},empty()).nextState;
+  const valid=planIndividualExits(CONFIG,future,fixtureNt2("2026-11-17"),empty()).nextState;
   assert.equal(validateIndividualExitState(CONFIG,valid),true);
   const corrupted=JSON.parse(JSON.stringify(valid));
   corrupted.events[0].close=12400;
   assert.equal(validateIndividualExitState(CONFIG,corrupted),false);
-  assert.throws(()=>planIndividualExits(CONFIG,future,nt2,corrupted));
+  assert.throws(()=>planIndividualExits(CONFIG,future,fixtureNt2("2026-11-17"),corrupted));
 });
 test("Ten tracked configurations share exactly one reference portfolio table with one filter",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
