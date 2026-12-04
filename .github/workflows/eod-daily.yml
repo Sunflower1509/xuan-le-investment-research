@@ -1,3 +1,4 @@
+# Manual recovery request 2026-12-04: invoke existing verified EOD workflow; no verification or schedule changes.
 # Manual recovery request 2026-12-02: invoke existing verified EOD workflow after market close; no verification or schedule changes.
 # Verified EOD audit: reviewed exact-date fallback for 27/11/2026; strict verification retained
 name: Verified EOD market lock and deploy
