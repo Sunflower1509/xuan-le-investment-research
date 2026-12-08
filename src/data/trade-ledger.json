@@ -10,11 +10,11 @@
       "enabled": true,
       "trigger": "eod-close-crossed-locked-buy-ceiling",
       "baselineDate": "2026-08-12",
-      "lastEvaluatedAt": "2026-12-07",
+      "lastEvaluatedAt": "2026-12-08",
       "lastEvaluatedQuotes": {
         "TCX": {
-          "date": "2026-12-07",
-          "close": 26900,
+          "date": "2026-12-08",
+          "close": 26600,
           "relation": "above",
           "zoneLow": 12500,
           "zoneHigh": 13400,
@@ -22,8 +22,8 @@
           "eligibility": "veto"
         },
         "SHS": {
-          "date": "2026-12-07",
-          "close": 12200,
+          "date": "2026-12-08",
+          "close": 11800,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -31,7 +31,7 @@
           "eligibility": "inactive"
         },
         "HCM": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "close": 22400,
           "relation": "above",
           "zoneLow": 9250,
@@ -40,8 +40,8 @@
           "eligibility": "veto"
         },
         "REE": {
-          "date": "2026-12-07",
-          "close": 44050,
+          "date": "2026-12-08",
+          "close": 43300,
           "relation": "above",
           "zoneLow": 38000,
           "zoneHigh": 40700,
@@ -49,8 +49,8 @@
           "eligibility": "active"
         },
         "BID": {
-          "date": "2026-12-07",
-          "close": 29350,
+          "date": "2026-12-08",
+          "close": 24500,
           "relation": "below",
           "zoneLow": 36300,
           "zoneHigh": 36800,
@@ -58,8 +58,8 @@
           "eligibility": "inactive"
         },
         "GMD": {
-          "date": "2026-12-07",
-          "close": 49050,
+          "date": "2026-12-08",
+          "close": 48500,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -67,8 +67,8 @@
           "eligibility": "inactive"
         },
         "VSC": {
-          "date": "2026-12-07",
-          "close": 12000,
+          "date": "2026-12-08",
+          "close": 11750,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -76,8 +76,8 @@
           "eligibility": "inactive"
         },
         "VHM": {
-          "date": "2026-12-07",
-          "close": 52900,
+          "date": "2026-12-08",
+          "close": 52000,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -85,8 +85,8 @@
           "eligibility": "inactive"
         },
         "SSI": {
-          "date": "2026-12-07",
-          "close": 18600,
+          "date": "2026-12-08",
+          "close": 18050,
           "relation": "above",
           "zoneLow": 14400,
           "zoneHigh": 15400,
@@ -94,8 +94,8 @@
           "eligibility": "active"
         },
         "VCI": {
-          "date": "2026-12-07",
-          "close": 18200,
+          "date": "2026-12-08",
+          "close": 17400,
           "relation": "above",
           "zoneLow": 13600,
           "zoneHigh": 14600,
@@ -103,8 +103,8 @@
           "eligibility": "active"
         },
         "VPX": {
-          "date": "2026-12-07",
-          "close": 14200,
+          "date": "2026-12-08",
+          "close": 14050,
           "relation": "below",
           "zoneLow": 17900,
           "zoneHigh": 19200,
@@ -112,8 +112,8 @@
           "eligibility": "active"
         },
         "HII": {
-          "date": "2026-12-07",
-          "close": 7250,
+          "date": "2026-12-08",
+          "close": 7150,
           "relation": "above",
           "zoneLow": 5800,
           "zoneHigh": 6200,
@@ -121,8 +121,8 @@
           "eligibility": "active"
         },
         "MSN": {
-          "date": "2026-12-07",
-          "close": 67400,
+          "date": "2026-12-08",
+          "close": 67000,
           "relation": "above",
           "zoneLow": 66000,
           "zoneHigh": 66500,
@@ -130,17 +130,17 @@
           "eligibility": "active"
         },
         "BCM": {
-          "date": "2026-12-07",
-          "close": 32000,
-          "relation": "inside",
+          "date": "2026-12-08",
+          "close": 30800,
+          "relation": "below",
           "zoneLow": 31300,
           "zoneHigh": 33600,
           "zoneBasisDate": "2026-08-03",
           "eligibility": "active"
         },
         "VIX": {
-          "date": "2026-12-07",
-          "close": 11800,
+          "date": "2026-12-08",
+          "close": 11400,
           "relation": "above",
           "zoneLow": 7500,
           "zoneHigh": 8000,
@@ -148,8 +148,8 @@
           "eligibility": "active"
         },
         "VCB": {
-          "date": "2026-12-07",
-          "close": 49650,
+          "date": "2026-12-08",
+          "close": 47700,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -157,8 +157,8 @@
           "eligibility": "inactive"
         },
         "ACB": {
-          "date": "2026-12-07",
-          "close": 20100,
+          "date": "2026-12-08",
+          "close": 20000,
           "relation": "above",
           "zoneLow": 18000,
           "zoneHigh": 19300,
@@ -166,8 +166,8 @@
           "eligibility": "active"
         },
         "CTG": {
-          "date": "2026-12-07",
-          "close": 30150,
+          "date": "2026-12-08",
+          "close": 29750,
           "relation": "above",
           "zoneLow": 23600,
           "zoneHigh": 25300,
@@ -175,8 +175,8 @@
           "eligibility": "active"
         },
         "TVS": {
-          "date": "2026-12-07",
-          "close": 11000,
+          "date": "2026-12-08",
+          "close": 11700,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -184,8 +184,8 @@
           "eligibility": "inactive"
         },
         "VND": {
-          "date": "2026-12-07",
-          "close": 13400,
+          "date": "2026-12-08",
+          "close": 12950,
           "relation": "above",
           "zoneLow": 10300,
           "zoneHigh": 11000,
@@ -193,8 +193,8 @@
           "eligibility": "active"
         },
         "BVS": {
-          "date": "2026-12-07",
-          "close": 25100,
+          "date": "2026-12-08",
+          "close": 24300,
           "relation": "above",
           "zoneLow": 19900,
           "zoneHigh": 21300,
@@ -202,8 +202,8 @@
           "eligibility": "active"
         },
         "FPT": {
-          "date": "2026-12-07",
-          "close": 47250,
+          "date": "2026-12-08",
+          "close": 47850,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -211,8 +211,8 @@
           "eligibility": "inactive"
         },
         "HPG": {
-          "date": "2026-12-07",
-          "close": 20100,
+          "date": "2026-12-08",
+          "close": 19700,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -220,8 +220,8 @@
           "eligibility": "inactive"
         },
         "GEE": {
-          "date": "2026-12-07",
-          "close": 60000,
+          "date": "2026-12-08",
+          "close": 58500,
           "relation": "above",
           "zoneLow": 27000,
           "zoneHigh": 28900,
@@ -229,8 +229,8 @@
           "eligibility": "veto"
         },
         "DDV": {
-          "date": "2026-12-07",
-          "close": 14000,
+          "date": "2026-12-08",
+          "close": 13900,
           "relation": "below",
           "zoneLow": 15100,
           "zoneHigh": 16200,
@@ -238,8 +238,8 @@
           "eligibility": "active"
         },
         "GAS": {
-          "date": "2026-12-07",
-          "close": 71500,
+          "date": "2026-12-08",
+          "close": 72900,
           "relation": "above",
           "zoneLow": 58800,
           "zoneHigh": 63000,
@@ -247,8 +247,8 @@
           "eligibility": "active"
         },
         "PVS": {
-          "date": "2026-12-07",
-          "close": 27200,
+          "date": "2026-12-08",
+          "close": 26600,
           "relation": "inside",
           "zoneLow": 26300,
           "zoneHigh": 28100,
@@ -256,8 +256,8 @@
           "eligibility": "active"
         },
         "BSR": {
-          "date": "2026-12-07",
-          "close": 23200,
+          "date": "2026-12-08",
+          "close": 22500,
           "relation": "above",
           "zoneLow": null,
           "zoneHigh": null,
@@ -267,8 +267,8 @@
           "triggerPrice": 14591
         },
         "PNJ": {
-          "date": "2026-12-07",
-          "close": 11850,
+          "date": "2026-12-08",
+          "close": 11100,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -276,8 +276,8 @@
           "eligibility": "veto"
         },
         "BFC": {
-          "date": "2026-12-07",
-          "close": 66400,
+          "date": "2026-12-08",
+          "close": 66000,
           "relation": "above",
           "zoneLow": 22878,
           "zoneHigh": 24512,
@@ -285,8 +285,8 @@
           "eligibility": "veto"
         },
         "PVD": {
-          "date": "2026-12-07",
-          "close": 17050,
+          "date": "2026-12-08",
+          "close": 17150,
           "relation": "above",
           "zoneLow": 12000,
           "zoneHigh": 12800,
@@ -294,8 +294,8 @@
           "eligibility": "active"
         },
         "DHC": {
-          "date": "2026-12-07",
-          "close": 34350,
+          "date": "2026-12-08",
+          "close": 34450,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -303,7 +303,7 @@
           "eligibility": "inactive"
         },
         "ICG": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "close": 11800,
           "relation": "above",
           "zoneLow": 7500,
@@ -312,8 +312,8 @@
           "eligibility": "active"
         },
         "MWG": {
-          "date": "2026-12-07",
-          "close": 68700,
+          "date": "2026-12-08",
+          "close": 69100,
           "relation": "above",
           "zoneLow": 53516,
           "zoneHigh": 57338,
@@ -321,8 +321,8 @@
           "eligibility": "active"
         },
         "LPB": {
-          "date": "2026-12-07",
-          "close": 33500,
+          "date": "2026-12-08",
+          "close": 33000,
           "relation": "above",
           "zoneLow": 24595,
           "zoneHigh": 26352,
@@ -330,8 +330,8 @@
           "eligibility": "veto"
         },
         "MSR": {
-          "date": "2026-12-07",
-          "close": 57500,
+          "date": "2026-12-08",
+          "close": 56300,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -339,8 +339,8 @@
           "eligibility": "inactive"
         },
         "VIC": {
-          "date": "2026-12-07",
-          "close": 237500,
+          "date": "2026-12-08",
+          "close": 238500,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -348,8 +348,8 @@
           "eligibility": "veto"
         },
         "VCK": {
-          "date": "2026-12-07",
-          "close": 25150,
+          "date": "2026-12-08",
+          "close": 25000,
           "relation": "above",
           "zoneLow": 14102,
           "zoneHigh": 15110,
@@ -357,7 +357,7 @@
           "eligibility": "veto"
         },
         "PHR": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "close": 28000,
           "relation": "below",
           "zoneLow": 36665,
@@ -366,8 +366,8 @@
           "eligibility": "active"
         },
         "DGW": {
-          "date": "2026-12-07",
-          "close": 38150,
+          "date": "2026-12-08",
+          "close": 38650,
           "relation": "above",
           "zoneLow": 29339,
           "zoneHigh": 31434,
@@ -375,8 +375,8 @@
           "eligibility": "active"
         },
         "SHB": {
-          "date": "2026-12-07",
-          "close": 10200,
+          "date": "2026-12-08",
+          "close": 10100,
           "relation": "inside",
           "zoneLow": null,
           "zoneHigh": 11600,
@@ -386,8 +386,8 @@
           "triggerPrice": 11600
         },
         "DCM": {
-          "date": "2026-12-07",
-          "close": 29600,
+          "date": "2026-12-08",
+          "close": 28500,
           "relation": "above",
           "zoneLow": 17300,
           "zoneHigh": 18500,
@@ -395,8 +395,8 @@
           "eligibility": "active"
         },
         "PLX": {
-          "date": "2026-12-07",
-          "close": 30150,
+          "date": "2026-12-08",
+          "close": 29900,
           "relation": "above",
           "zoneLow": 19710,
           "zoneHigh": 21118,
@@ -404,8 +404,8 @@
           "eligibility": "veto"
         },
         "HDB": {
-          "date": "2026-12-07",
-          "close": 20850,
+          "date": "2026-12-08",
+          "close": 20600,
           "relation": "below",
           "zoneLow": 21151,
           "zoneHigh": 22662,
@@ -413,8 +413,8 @@
           "eligibility": "active"
         },
         "VPB": {
-          "date": "2026-12-07",
-          "close": 20150,
+          "date": "2026-12-08",
+          "close": 19700,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -422,8 +422,8 @@
           "eligibility": "inactive"
         },
         "PVT": {
-          "date": "2026-12-07",
-          "close": 18450,
+          "date": "2026-12-08",
+          "close": 18150,
           "relation": "above",
           "zoneLow": 15440,
           "zoneHigh": 16543,
@@ -431,7 +431,7 @@
           "eligibility": "active"
         },
         "MBB": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "close": 18450,
           "relation": "above",
           "zoneLow": 14671,
@@ -440,8 +440,8 @@
           "eligibility": "active"
         },
         "BSI": {
-          "date": "2026-12-07",
-          "close": 25000,
+          "date": "2026-12-08",
+          "close": 24100,
           "relation": "above",
           "zoneLow": 19610,
           "zoneHigh": 21010,
@@ -449,8 +449,8 @@
           "eligibility": "active"
         },
         "MSB": {
-          "date": "2026-12-07",
-          "close": 15900,
+          "date": "2026-12-08",
+          "close": 15300,
           "relation": "above",
           "zoneLow": 11857,
           "zoneHigh": 12704,
@@ -458,8 +458,8 @@
           "eligibility": "active"
         },
         "TCB": {
-          "date": "2026-12-07",
-          "close": 21100,
+          "date": "2026-12-08",
+          "close": 20850,
           "relation": "below",
           "zoneLow": 31900,
           "zoneHigh": 32100,
@@ -467,8 +467,8 @@
           "eligibility": "inactive"
         },
         "VIB": {
-          "date": "2026-12-07",
-          "close": 13050,
+          "date": "2026-12-08",
+          "close": 12950,
           "relation": "above",
           "zoneLow": 10820,
           "zoneHigh": 11593,
@@ -476,8 +476,8 @@
           "eligibility": "active"
         },
         "VNM": {
-          "date": "2026-12-07",
-          "close": 55300,
+          "date": "2026-12-08",
+          "close": 54900,
           "relation": "above",
           "zoneLow": 47600,
           "zoneHigh": 51000,
@@ -485,8 +485,8 @@
           "eligibility": "active"
         },
         "DPR": {
-          "date": "2026-12-07",
-          "close": 32800,
+          "date": "2026-12-08",
+          "close": 33250,
           "relation": "above",
           "zoneLow": 25600,
           "zoneHigh": 27400,
@@ -494,8 +494,8 @@
           "eligibility": "active"
         },
         "HAH": {
-          "date": "2026-12-07",
-          "close": 46000,
+          "date": "2026-12-08",
+          "close": 46850,
           "relation": "above",
           "zoneLow": 23896,
           "zoneHigh": 25603,
@@ -503,8 +503,8 @@
           "eligibility": "active"
         },
         "BMP": {
-          "date": "2026-12-07",
-          "close": 129100,
+          "date": "2026-12-08",
+          "close": 128500,
           "relation": "above",
           "zoneLow": 67889,
           "zoneHigh": 72738,
@@ -512,8 +512,8 @@
           "eligibility": "veto"
         },
         "SAB": {
-          "date": "2026-12-07",
-          "close": 44250,
+          "date": "2026-12-08",
+          "close": 44100,
           "relation": "above",
           "zoneLow": 32326,
           "zoneHigh": 34635,
@@ -521,8 +521,8 @@
           "eligibility": "active"
         },
         "CTD": {
-          "date": "2026-12-07",
-          "close": 66800,
+          "date": "2026-12-08",
+          "close": 67300,
           "relation": "above",
           "zoneLow": 39900,
           "zoneHigh": 42700,
@@ -530,8 +530,8 @@
           "eligibility": "active"
         },
         "DRI": {
-          "date": "2026-12-07",
-          "close": 12700,
+          "date": "2026-12-08",
+          "close": 13000,
           "relation": "above",
           "zoneLow": 7550,
           "zoneHigh": 8090,
@@ -539,8 +539,8 @@
           "eligibility": "active"
         },
         "NKG": {
-          "date": "2026-12-07",
-          "close": 11300,
+          "date": "2026-12-08",
+          "close": 10600,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -548,8 +548,8 @@
           "eligibility": "inactive"
         },
         "DBC": {
-          "date": "2026-12-07",
-          "close": 15900,
+          "date": "2026-12-08",
+          "close": 15400,
           "relation": "inside",
           "zoneLow": 15200,
           "zoneHigh": 16300,
@@ -557,8 +557,8 @@
           "eligibility": "active"
         },
         "HSG": {
-          "date": "2026-12-07",
-          "close": 9930,
+          "date": "2026-12-08",
+          "close": 9610,
           "relation": "inside",
           "zoneLow": 9450,
           "zoneHigh": 10125,
@@ -566,17 +566,17 @@
           "eligibility": "active"
         },
         "TPB": {
-          "date": "2026-12-07",
-          "close": 12300,
-          "relation": "above",
+          "date": "2026-12-08",
+          "close": 12200,
+          "relation": "inside",
           "zoneLow": 11430,
           "zoneHigh": 12246,
           "zoneBasisDate": "2026-08-23",
           "eligibility": "active"
         },
         "ORS": {
-          "date": "2026-12-07",
-          "close": 13500,
+          "date": "2026-12-08",
+          "close": 13300,
           "relation": "above",
           "zoneLow": 4082,
           "zoneHigh": 4374,
@@ -584,8 +584,8 @@
           "eligibility": "veto"
         },
         "POW": {
-          "date": "2026-12-07",
-          "close": 13000,
+          "date": "2026-12-08",
+          "close": 12900,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -593,8 +593,8 @@
           "eligibility": "inactive"
         },
         "STB": {
-          "date": "2026-12-07",
-          "close": 71900,
+          "date": "2026-12-08",
+          "close": 70500,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -602,8 +602,8 @@
           "eligibility": "veto"
         },
         "OIL": {
-          "date": "2026-12-07",
-          "close": 11300,
+          "date": "2026-12-08",
+          "close": 11200,
           "relation": "above",
           "zoneLow": 9800,
           "zoneHigh": 10700,
@@ -611,8 +611,8 @@
           "eligibility": "active"
         },
         "PHP": {
-          "date": "2026-12-07",
-          "close": 42500,
+          "date": "2026-12-08",
+          "close": 41800,
           "relation": "above",
           "zoneLow": 37700,
           "zoneHigh": 40400,
@@ -620,8 +620,8 @@
           "eligibility": "active"
         },
         "PLC": {
-          "date": "2026-12-07",
-          "close": 18900,
+          "date": "2026-12-08",
+          "close": 18300,
           "relation": "above",
           "zoneLow": 15300,
           "zoneHigh": 16400,
@@ -629,17 +629,17 @@
           "eligibility": "active"
         },
         "PVB": {
-          "date": "2026-12-07",
-          "close": 16100,
-          "relation": "inside",
+          "date": "2026-12-08",
+          "close": 15800,
+          "relation": "below",
           "zoneLow": 16100,
           "zoneHigh": 17300,
           "zoneBasisDate": "2026-08-26",
           "eligibility": "active"
         },
         "PVC": {
-          "date": "2026-12-07",
-          "close": 9800,
+          "date": "2026-12-08",
+          "close": 9600,
           "relation": "above",
           "zoneLow": 7350,
           "zoneHigh": 7900,
@@ -647,8 +647,8 @@
           "eligibility": "veto"
         },
         "PVP": {
-          "date": "2026-12-07",
-          "close": 16400,
+          "date": "2026-12-08",
+          "close": 16100,
           "relation": "below",
           "zoneLow": 19200,
           "zoneHigh": 19700,
@@ -656,8 +656,8 @@
           "eligibility": "active"
         },
         "SSB": {
-          "date": "2026-12-07",
-          "close": 15000,
+          "date": "2026-12-08",
+          "close": 14500,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -665,8 +665,8 @@
           "eligibility": "inactive"
         },
         "VGS": {
-          "date": "2026-12-07",
-          "close": 19300,
+          "date": "2026-12-08",
+          "close": 18000,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -674,8 +674,8 @@
           "eligibility": "inactive"
         },
         "VJC": {
-          "date": "2026-12-07",
-          "close": 133100,
+          "date": "2026-12-08",
+          "close": 132300,
           "relation": "above",
           "zoneLow": 77000,
           "zoneHigh": 82000,
@@ -683,8 +683,8 @@
           "eligibility": "active"
         },
         "VPL": {
-          "date": "2026-12-07",
-          "close": 96000,
+          "date": "2026-12-08",
+          "close": 97200,
           "relation": "above",
           "zoneLow": 39000,
           "zoneHigh": 42000,
@@ -692,8 +692,8 @@
           "eligibility": "veto"
         },
         "VRE": {
-          "date": "2026-12-07",
-          "close": 23050,
+          "date": "2026-12-08",
+          "close": 23100,
           "relation": "above",
           "zoneLow": 20000,
           "zoneHigh": 21500,
@@ -701,8 +701,8 @@
           "eligibility": "active"
         },
         "CEO": {
-          "date": "2026-12-07",
-          "close": 10700,
+          "date": "2026-12-08",
+          "close": 10400,
           "relation": "below",
           "zoneLow": 12500,
           "zoneHigh": 12800,
@@ -710,8 +710,8 @@
           "eligibility": "active"
         },
         "DIG": {
-          "date": "2026-12-07",
-          "close": 9430,
+          "date": "2026-12-08",
+          "close": 9170,
           "relation": "below",
           "zoneLow": 10750,
           "zoneHigh": 11000,
@@ -719,8 +719,8 @@
           "eligibility": "active"
         },
         "GVR": {
-          "date": "2026-12-07",
-          "close": 28800,
+          "date": "2026-12-08",
+          "close": 29200,
           "relation": "below",
           "zoneLow": 31000,
           "zoneHigh": 31500,
@@ -728,8 +728,8 @@
           "eligibility": "active"
         },
         "HDC": {
-          "date": "2026-12-07",
-          "close": 10500,
+          "date": "2026-12-08",
+          "close": 10150,
           "relation": "below",
           "zoneLow": 11600,
           "zoneHigh": 11900,
@@ -737,7 +737,7 @@
           "eligibility": "active"
         },
         "IDC": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "close": 36000,
           "relation": "above",
           "zoneLow": 29500,
@@ -746,8 +746,8 @@
           "eligibility": "active"
         },
         "KBC": {
-          "date": "2026-12-07",
-          "close": 26450,
+          "date": "2026-12-08",
+          "close": 26150,
           "relation": "below",
           "zoneLow": 26600,
           "zoneHigh": 27000,
@@ -755,8 +755,8 @@
           "eligibility": "active"
         },
         "KDH": {
-          "date": "2026-12-07",
-          "close": 13650,
+          "date": "2026-12-08",
+          "close": 12950,
           "relation": "below",
           "zoneLow": 17800,
           "zoneHigh": 18400,
@@ -764,8 +764,8 @@
           "eligibility": "active"
         },
         "NLG": {
-          "date": "2026-12-07",
-          "close": 20750,
+          "date": "2026-12-08",
+          "close": 20500,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -773,8 +773,8 @@
           "eligibility": "inactive"
         },
         "NVL": {
-          "date": "2026-12-07",
-          "close": 9980,
+          "date": "2026-12-08",
+          "close": 9900,
           "relation": "below",
           "zoneLow": 12750,
           "zoneHigh": 12950,
@@ -782,8 +782,8 @@
           "eligibility": "active"
         },
         "VCG": {
-          "date": "2026-12-07",
-          "close": 13600,
+          "date": "2026-12-08",
+          "close": 13250,
           "relation": "below",
           "zoneLow": 15400,
           "zoneHigh": 15700,
@@ -791,8 +791,8 @@
           "eligibility": "active"
         },
         "D2D": {
-          "date": "2026-12-07",
-          "close": 18350,
+          "date": "2026-12-08",
+          "close": 17600,
           "relation": "above",
           "zoneLow": 15744,
           "zoneHigh": 16869,
@@ -800,17 +800,17 @@
           "eligibility": "active"
         },
         "DXG": {
-          "date": "2026-12-07",
-          "close": 10250,
-          "relation": "above",
+          "date": "2026-12-08",
+          "close": 10050,
+          "relation": "inside",
           "zoneLow": 9400,
           "zoneHigh": 10100,
           "zoneBasisDate": "2026-08-26",
           "eligibility": "active"
         },
         "EIB": {
-          "date": "2026-12-07",
-          "close": 15100,
+          "date": "2026-12-08",
+          "close": 14700,
           "relation": "above",
           "zoneLow": 6791,
           "zoneHigh": 7276,
@@ -818,17 +818,17 @@
           "eligibility": "active"
         },
         "GEL": {
-          "date": "2026-12-07",
-          "close": 23950,
-          "relation": "above",
+          "date": "2026-12-08",
+          "close": 22800,
+          "relation": "inside",
           "zoneLow": 21450,
           "zoneHigh": 22982,
           "zoneBasisDate": "2026-08-27",
           "eligibility": "active"
         },
         "GEX": {
-          "date": "2026-12-07",
-          "close": 18600,
+          "date": "2026-12-08",
+          "close": 18000,
           "relation": "below",
           "zoneLow": 20649,
           "zoneHigh": 22124,
@@ -836,17 +836,17 @@
           "eligibility": "active"
         },
         "HHS": {
-          "date": "2026-12-07",
-          "close": 8420,
-          "relation": "inside",
+          "date": "2026-12-08",
+          "close": 8000,
+          "relation": "below",
           "zoneLow": 8350,
           "zoneHigh": 8950,
           "zoneBasisDate": "2026-08-26",
           "eligibility": "active"
         },
         "NTC": {
-          "date": "2026-12-07",
-          "close": 127000,
+          "date": "2026-12-08",
+          "close": 126100,
           "relation": "above",
           "zoneLow": 74754,
           "zoneHigh": 80093,
@@ -854,8 +854,8 @@
           "eligibility": "active"
         },
         "PDR": {
-          "date": "2026-12-07",
-          "close": 10750,
+          "date": "2026-12-08",
+          "close": 10600,
           "relation": "below",
           "zoneLow": 10778,
           "zoneHigh": 11547,
@@ -863,17 +863,17 @@
           "eligibility": "active"
         },
         "TCH": {
-          "date": "2026-12-07",
-          "close": 12400,
-          "relation": "inside",
+          "date": "2026-12-08",
+          "close": 11850,
+          "relation": "below",
           "zoneLow": 12142,
           "zoneHigh": 13010,
           "zoneBasisDate": "2026-08-26",
           "eligibility": "active"
         },
         "VGC": {
-          "date": "2026-12-07",
-          "close": 39200,
+          "date": "2026-12-08",
+          "close": 39500,
           "relation": "above",
           "zoneLow": 34073,
           "zoneHigh": 36507,
@@ -881,8 +881,8 @@
           "eligibility": "active"
         },
         "BVH": {
-          "date": "2026-12-07",
-          "close": 58800,
+          "date": "2026-12-08",
+          "close": 57400,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -890,8 +890,8 @@
           "eligibility": "inactive"
         },
         "CMG": {
-          "date": "2026-12-07",
-          "close": 19850,
+          "date": "2026-12-08",
+          "close": 20150,
           "relation": "above",
           "zoneLow": 16100,
           "zoneHigh": 17300,
@@ -899,8 +899,8 @@
           "eligibility": "active"
         },
         "DPG": {
-          "date": "2026-12-07",
-          "close": 29350,
+          "date": "2026-12-08",
+          "close": 28600,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -908,8 +908,8 @@
           "eligibility": "inactive"
         },
         "FTS": {
-          "date": "2026-12-07",
-          "close": 17150,
+          "date": "2026-12-08",
+          "close": 16500,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -917,8 +917,8 @@
           "eligibility": "inactive"
         },
         "HDG": {
-          "date": "2026-12-07",
-          "close": 16200,
+          "date": "2026-12-08",
+          "close": 15550,
           "relation": "inside",
           "zoneLow": 15100,
           "zoneHigh": 16200,
@@ -926,17 +926,17 @@
           "eligibility": "active"
         },
         "LHG": {
-          "date": "2026-12-07",
-          "close": 25450,
-          "relation": "inside",
+          "date": "2026-12-08",
+          "close": 25250,
+          "relation": "below",
           "zoneLow": 25300,
           "zoneHigh": 27100,
           "zoneBasisDate": "2026-08-28",
           "eligibility": "active"
         },
         "MCH": {
-          "date": "2026-12-07",
-          "close": 140300,
+          "date": "2026-12-08",
+          "close": 130500,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -944,8 +944,8 @@
           "eligibility": "inactive"
         },
         "PET": {
-          "date": "2026-12-07",
-          "close": 47650,
+          "date": "2026-12-08",
+          "close": 47350,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -953,8 +953,8 @@
           "eligibility": "veto"
         },
         "SBT": {
-          "date": "2026-12-07",
-          "close": 21500,
+          "date": "2026-12-08",
+          "close": 21550,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -962,8 +962,8 @@
           "eligibility": "inactive"
         },
         "SJS": {
-          "date": "2026-12-07",
-          "close": 32000,
+          "date": "2026-12-08",
+          "close": 31900,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -971,8 +971,8 @@
           "eligibility": "inactive"
         },
         "SZC": {
-          "date": "2026-12-07",
-          "close": 18850,
+          "date": "2026-12-08",
+          "close": 18750,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -980,8 +980,8 @@
           "eligibility": "inactive"
         },
         "VPI": {
-          "date": "2026-12-07",
-          "close": 60100,
+          "date": "2026-12-08",
+          "close": 62200,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -989,8 +989,8 @@
           "eligibility": "inactive"
         },
         "BAF": {
-          "date": "2026-12-07",
-          "close": 30800,
+          "date": "2026-12-08",
+          "close": 30400,
           "relation": "above",
           "zoneLow": 12600,
           "zoneHigh": 13500,
@@ -998,8 +998,8 @@
           "eligibility": "active"
         },
         "HUT": {
-          "date": "2026-12-07",
-          "close": 12100,
+          "date": "2026-12-08",
+          "close": 12200,
           "relation": "above",
           "zoneLow": 6736,
           "zoneHigh": 7217,
@@ -1007,8 +1007,8 @@
           "eligibility": "active"
         },
         "OCB": {
-          "date": "2026-12-07",
-          "close": 10400,
+          "date": "2026-12-08",
+          "close": 10300,
           "relation": "inside",
           "zoneLow": 10250,
           "zoneHigh": 10400,
@@ -1016,8 +1016,8 @@
           "eligibility": "active"
         },
         "PAN": {
-          "date": "2026-12-07",
-          "close": 15450,
+          "date": "2026-12-08",
+          "close": 15250,
           "relation": "below",
           "zoneLow": 20000,
           "zoneHigh": 20200,
@@ -1025,8 +1025,8 @@
           "eligibility": "active"
         },
         "TNG": {
-          "date": "2026-12-07",
-          "close": 15700,
+          "date": "2026-12-08",
+          "close": 15600,
           "relation": "above",
           "zoneLow": 12250,
           "zoneHigh": 13125,
@@ -1034,8 +1034,8 @@
           "eligibility": "active"
         },
         "YEG": {
-          "date": "2026-12-07",
-          "close": 6780,
+          "date": "2026-12-08",
+          "close": 6660,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -1043,8 +1043,8 @@
           "eligibility": "inactive"
         },
         "CSV": {
-          "date": "2026-12-07",
-          "close": 21600,
+          "date": "2026-12-08",
+          "close": 21050,
           "relation": "above",
           "zoneLow": 20000,
           "zoneHigh": 20500,
@@ -1052,8 +1052,8 @@
           "eligibility": "active"
         },
         "FRT": {
-          "date": "2026-12-07",
-          "close": 158000,
+          "date": "2026-12-08",
+          "close": 153000,
           "relation": "above",
           "zoneLow": 118000,
           "zoneHigh": 125000,
@@ -1061,17 +1061,17 @@
           "eligibility": "active"
         },
         "PC1": {
-          "date": "2026-12-07",
-          "close": 17000,
-          "relation": "inside",
+          "date": "2026-12-08",
+          "close": 17200,
+          "relation": "above",
           "zoneLow": 15900,
           "zoneHigh": 17100,
           "zoneBasisDate": "2026-09-08",
           "eligibility": "active"
         },
         "TCM": {
-          "date": "2026-12-07",
-          "close": 13400,
+          "date": "2026-12-08",
+          "close": 13050,
           "relation": "above",
           "zoneLow": 11778,
           "zoneHigh": 12620,
@@ -1079,8 +1079,8 @@
           "eligibility": "active"
         },
         "VDS": {
-          "date": "2026-12-07",
-          "close": 8570,
+          "date": "2026-12-08",
+          "close": 8340,
           "relation": "below",
           "zoneLow": 11200,
           "zoneHigh": 11400,
@@ -1088,8 +1088,8 @@
           "eligibility": "active"
         },
         "CTR": {
-          "date": "2026-12-07",
-          "close": 58900,
+          "date": "2026-12-08",
+          "close": 59800,
           "relation": "below",
           "zoneLow": null,
           "zoneHigh": null,
@@ -1099,8 +1099,8 @@
           "triggerPrice": 78000
         },
         "VGI": {
-          "date": "2026-12-07",
-          "close": 72200,
+          "date": "2026-12-08",
+          "close": 70800,
           "relation": "above",
           "zoneLow": 54000,
           "zoneHigh": 58000,
@@ -1108,8 +1108,8 @@
           "eligibility": "active"
         },
         "VTP": {
-          "date": "2026-12-07",
-          "close": 43450,
+          "date": "2026-12-08",
+          "close": 41500,
           "relation": "above",
           "zoneLow": 24400,
           "zoneHigh": 26100,
@@ -1117,8 +1117,8 @@
           "eligibility": "active"
         },
         "DXP": {
-          "date": "2026-12-07",
-          "close": 12100,
+          "date": "2026-12-08",
+          "close": 11900,
           "relation": "above",
           "zoneLow": 10500,
           "zoneHigh": 11000,
@@ -1126,8 +1126,8 @@
           "eligibility": "active"
         },
         "HHP": {
-          "date": "2026-12-07",
-          "close": 9150,
+          "date": "2026-12-08",
+          "close": 9190,
           "relation": "above",
           "zoneLow": 6047,
           "zoneHigh": 6479,
@@ -1135,8 +1135,8 @@
           "eligibility": "active"
         },
         "SIP": {
-          "date": "2026-12-07",
-          "close": 42100,
+          "date": "2026-12-08",
+          "close": 42000,
           "relation": "inside",
           "zoneLow": 40764,
           "zoneHigh": 43676,
@@ -1144,17 +1144,17 @@
           "eligibility": "active"
         },
         "QNS": {
-          "date": "2026-12-07",
-          "close": 49300,
-          "relation": "below",
+          "date": "2026-12-08",
+          "close": 49900,
+          "relation": "inside",
           "zoneLow": 49800,
           "zoneHigh": 50400,
           "zoneBasisDate": "2026-10-03",
           "eligibility": "inactive"
         },
         "TNH": {
-          "date": "2026-12-07",
-          "close": 6270,
+          "date": "2026-12-08",
+          "close": 6290,
           "relation": "below",
           "zoneLow": 7850,
           "zoneHigh": 8000,
@@ -1162,17 +1162,17 @@
           "eligibility": "active"
         },
         "DCL": {
-          "date": "2026-12-07",
-          "close": 17300,
-          "relation": "inside",
+          "date": "2026-12-08",
+          "close": 16100,
+          "relation": "below",
           "zoneLow": 17198,
           "zoneHigh": 18426,
           "zoneBasisDate": "2026-09-18",
           "eligibility": "active"
         },
         "KSV": {
-          "date": "2026-12-07",
-          "close": 96000,
+          "date": "2026-12-08",
+          "close": 94400,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -1180,8 +1180,8 @@
           "eligibility": "inactive"
         },
         "VTO": {
-          "date": "2026-12-07",
-          "close": 10150,
+          "date": "2026-12-08",
+          "close": 10050,
           "relation": "below",
           "zoneLow": 10550,
           "zoneHigh": 10650,
@@ -1189,8 +1189,8 @@
           "eligibility": "active"
         },
         "ABB": {
-          "date": "2026-12-07",
-          "close": 13700,
+          "date": "2026-12-08",
+          "close": 13500,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -1198,8 +1198,8 @@
           "eligibility": "inactive"
         },
         "G36": {
-          "date": "2026-12-07",
-          "close": 9100,
+          "date": "2026-12-08",
+          "close": 9200,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -1207,8 +1207,8 @@
           "eligibility": "veto"
         },
         "KOS": {
-          "date": "2026-12-07",
-          "close": 2370,
+          "date": "2026-12-08",
+          "close": 2270,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -1216,7 +1216,7 @@
           "eligibility": "veto"
         },
         "TIG": {
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "close": 2400,
           "relation": "unavailable",
           "zoneLow": null,
@@ -1225,8 +1225,8 @@
           "eligibility": "veto"
         },
         "NAB": {
-          "date": "2026-12-07",
-          "close": 12350,
+          "date": "2026-12-08",
+          "close": 12400,
           "relation": "unavailable",
           "zoneLow": null,
           "zoneHigh": null,
@@ -1234,8 +1234,8 @@
           "eligibility": "inactive"
         },
         "NT2": {
-          "date": "2026-12-07",
-          "close": 23500,
+          "date": "2026-12-08",
+          "close": 23400,
           "relation": "above",
           "zoneLow": 22300,
           "zoneHigh": 22500,
@@ -3919,6 +3919,106 @@
       "sourceUrlSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=DCL",
       "reportId": "DCL-20260918",
       "reportFile": "reports/DCL_2026-09-18.pdf"
+    },
+    {
+      "id": "auto-close-DCL-2026-12-07-2026-12-08-stoploss",
+      "tradeId": "DCL-2026-12-07",
+      "type": "closed",
+      "mode": "automatic-eod",
+      "ticker": "DCL",
+      "date": "2026-12-08",
+      "price": 16100,
+      "reason": "stoploss",
+      "sourceUrl": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:DCL~date:2026-12-08&size=10",
+      "exitPolicy": {
+        "version": 1,
+        "basis": "eod-close",
+        "executionPrice": "same-eod-close",
+        "rule": "stoploss",
+        "triggerPrice": 17000
+      },
+      "note": "Giá đóng cửa EOD 16100 chạm/thủng stop 17000 đã khóa. Đóng toàn bộ phần vị thế còn lại theo Trade Exit Policy v1; giá chốt tham chiếu là giá đóng cửa EOD, không giả định khớp đúng tại ngưỡng.",
+      "sourceUrlSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=DCL"
+    },
+    {
+      "id": "auto-close-BCM-2026-12-03-2026-12-08-zone_floor_break",
+      "tradeId": "BCM-2026-12-03",
+      "type": "closed",
+      "mode": "automatic-eod",
+      "ticker": "BCM",
+      "date": "2026-12-08",
+      "price": 30800,
+      "reason": "zone_floor_break",
+      "sourceUrl": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:BCM~date:2026-12-08&size=10",
+      "exitPolicy": {
+        "version": 1,
+        "basis": "eod-close",
+        "executionPrice": "same-eod-close",
+        "rule": "zoneFloor",
+        "triggerPrice": 31300
+      },
+      "note": "Giá đóng cửa EOD 30800 nằm dưới cận dưới vùng mua 31300 đã khóa. Đóng toàn bộ phần vị thế còn lại theo Trade Exit Policy v1; giá chốt tham chiếu là giá đóng cửa EOD, không giả định khớp đúng tại ngưỡng.",
+      "sourceUrlSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=BCM"
+    },
+    {
+      "id": "auto-close-TCH-2026-11-25-2026-12-08-zone_floor_break",
+      "tradeId": "TCH-2026-11-25",
+      "type": "closed",
+      "mode": "automatic-eod",
+      "ticker": "TCH",
+      "date": "2026-12-08",
+      "price": 11850,
+      "reason": "zone_floor_break",
+      "sourceUrl": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:TCH~date:2026-12-08&size=10",
+      "exitPolicy": {
+        "version": 1,
+        "basis": "eod-close",
+        "executionPrice": "same-eod-close",
+        "rule": "zoneFloor",
+        "triggerPrice": 12142
+      },
+      "note": "Giá đóng cửa EOD 11850 nằm dưới cận dưới vùng mua 12142 đã khóa. Đóng toàn bộ phần vị thế còn lại theo Trade Exit Policy v1; giá chốt tham chiếu là giá đóng cửa EOD, không giả định khớp đúng tại ngưỡng.",
+      "sourceUrlSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=TCH"
+    },
+    {
+      "id": "auto-close-HHS-2026-10-06-2026-12-08-zone_floor_break",
+      "tradeId": "HHS-2026-10-06",
+      "type": "closed",
+      "mode": "automatic-eod",
+      "ticker": "HHS",
+      "date": "2026-12-08",
+      "price": 8000,
+      "reason": "zone_floor_break",
+      "sourceUrl": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:HHS~date:2026-12-08&size=10",
+      "exitPolicy": {
+        "version": 1,
+        "basis": "eod-close",
+        "executionPrice": "same-eod-close",
+        "rule": "zoneFloor",
+        "triggerPrice": 8350
+      },
+      "note": "Giá đóng cửa EOD 8000 nằm dưới cận dưới vùng mua 8350 đã khóa. Đóng toàn bộ phần vị thế còn lại theo Trade Exit Policy v1; giá chốt tham chiếu là giá đóng cửa EOD, không giả định khớp đúng tại ngưỡng.",
+      "sourceUrlSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=HHS"
+    },
+    {
+      "id": "auto-close-LHG-2026-09-28-2026-12-08-zone_floor_break",
+      "tradeId": "LHG-2026-09-28",
+      "type": "closed",
+      "mode": "automatic-eod",
+      "ticker": "LHG",
+      "date": "2026-12-08",
+      "price": 25250,
+      "reason": "zone_floor_break",
+      "sourceUrl": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:LHG~date:2026-12-08&size=10",
+      "exitPolicy": {
+        "version": 1,
+        "basis": "eod-close",
+        "executionPrice": "same-eod-close",
+        "rule": "zoneFloor",
+        "triggerPrice": 25300
+      },
+      "note": "Giá đóng cửa EOD 25250 nằm dưới cận dưới vùng mua 25300 đã khóa. Đóng toàn bộ phần vị thế còn lại theo Trade Exit Policy v1; giá chốt tham chiếu là giá đóng cửa EOD, không giả định khớp đúng tại ngưỡng.",
+      "sourceUrlSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=LHG"
     }
   ]
 }

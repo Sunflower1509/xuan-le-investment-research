@@ -1,4 +1,21 @@
 {
   "schemaVersion": 1,
-  "events": []
+  "events": [
+    {
+      "id": "individual-VIX-2026-12-08",
+      "kind": "midpoint-eod-stop",
+      "ticker": "VIX",
+      "date": "2026-12-08",
+      "policyVersion": "individual-eod-5-7-v1",
+      "zoneLow": 12000,
+      "zoneHigh": 12500,
+      "midpoint": 12250,
+      "stopFive": 11637.5,
+      "stopSeven": 11392.5,
+      "close": 11400,
+      "deltaPct": -6.938775510204087,
+      "severity": "stop-5",
+      "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:VIX~date:2026-12-08&size=10"
+    }
+  ]
 }
