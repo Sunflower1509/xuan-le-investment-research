@@ -6,7 +6,7 @@ window.RESEARCH_DATA = {
     "role": "Môi giới và tư vấn đầu tư",
     "phone": "0977.811.398",
     "zalo": "https://zalo.me/0977811398",
-    "note": "Giá đóng cửa, biến động và khối lượng khớp lệnh của 136/136 mã được khóa tại phiên 09/12/2026. VNDIRECT Finfo là nguồn chính và từng dòng được kiểm tra tính hợp lệ OHLC/nmVolume/pctChange. Giá đóng cửa khớp trực tiếp CafeF 136/136 mã; không dùng fallback KBS. Stockbiz đã rà soát đúng phiên: . không phát sinh ngoại lệ ngày không có giao dịch. 0/136 ngoại lệ CafeF được nguồn thứ ba độc lập xác nhận trùng VNDIRECT: không có ngoại lệ. Khối lượng khớp trực tiếp VNDIRECT-nguồn đối chiếu 132/136 mã; CEO: VNDIRECT 6.009.400 vs CafeF 6.006.700 (chênh 2.700); IDC: VNDIRECT 1.333.900 vs CafeF 1.332.300 (chênh 1.600); SHS: VNDIRECT 12.165.400 vs CafeF 12.163.700 (chênh 1.700); TIG: VNDIRECT 1.254.500 vs CafeF 1.149.500 (chênh 105.000). Website dùng nmVolume và pctChange từ VNDIRECT theo quy ước nguồn chính; fallback KBS chỉ được phép khi CafeF thiếu đúng dòng ngày mục tiêu, không được dùng để che sai khác giá. Vùng mua, fair value, target, stop, recommendation và điều kiện hành động giữ nguyên theo hồ sơ đang công bố.",
+    "note": "Giá đóng cửa, biến động và khối lượng khớp lệnh của 136/136 mã được khóa tại phiên 09/12/2026. VNDIRECT Finfo là nguồn chính và từng dòng được kiểm tra tính hợp lệ OHLC/nmVolume/pctChange. Giá đóng cửa khớp trực tiếp CafeF 136/136 mã; không dùng fallback KBS. Stockbiz đã rà soát đúng phiên: . không phát sinh ngoại lệ ngày không có giao dịch. 0/136 ngoại lệ CafeF được nguồn thứ ba độc lập xác nhận trùng VNDIRECT: không có ngoại lệ. Khối lượng khớp trực tiếp VNDIRECT-nguồn đối chiếu 112/136 mã; ABB: VNDIRECT 620.784 vs CafeF 620.300 (chênh 484); BVS: VNDIRECT 427.588 vs CafeF 427.300 (chênh 288); CEO: VNDIRECT 6.013.131 vs CafeF 6.006.700 (chênh 6.431); DDV: VNDIRECT 293.758 vs CafeF 293.700 (chênh 58); DRI: VNDIRECT 285.506 vs CafeF 285.100 (chênh 406); DXP: VNDIRECT 310.232 vs CafeF 310.200 (chênh 32); G36: VNDIRECT 78.046 vs CafeF 78.000 (chênh 46); HUT: VNDIRECT 799.254 vs CafeF 799.100 (chênh 154); ICG: VNDIRECT 2.810 vs CafeF 2.800 (chênh 10); IDC: VNDIRECT 1.335.217 vs CafeF 1.332.300 (chênh 2.917); KSV: VNDIRECT 16.105 vs CafeF 15.900 (chênh 205); MSR: VNDIRECT 534.559 vs CafeF 532.800 (chênh 1.759); OIL: VNDIRECT 982.337 vs CafeF 979.900 (chênh 2.437); PHP: VNDIRECT 229.746 vs CafeF 229.400 (chênh 346); PLC: VNDIRECT 58.697 vs CafeF 58.600 (chênh 97); PVB: VNDIRECT 60.150 vs CafeF 60.000 (chênh 150); PVC: VNDIRECT 553.554 vs CafeF 553.300 (chênh 254); PVS: VNDIRECT 4.914.501 vs CafeF 4.910.700 (chênh 3.801); QNS: VNDIRECT 50.912 vs CafeF 50.600 (chênh 312); SHS: VNDIRECT 12.168.882 vs CafeF 12.163.700 (chênh 5.182); TIG: VNDIRECT 1.254.912 vs CafeF 1.149.500 (chênh 105.412); TNG: VNDIRECT 676.398 vs CafeF 675.700 (chênh 698); VGI: VNDIRECT 230.964 vs CafeF 229.500 (chênh 1.464); VGS: VNDIRECT 240.272 vs CafeF 239.800 (chênh 472). Website dùng nmVolume và pctChange từ VNDIRECT theo quy ước nguồn chính; fallback KBS chỉ được phép khi CafeF thiếu đúng dòng ngày mục tiêu, không được dùng để che sai khác giá. Vùng mua, fair value, target, stop, recommendation và điều kiện hành động giữ nguyên theo hồ sơ đang công bố.",
     "coverSchema": "pdf-page-1-webp-v1",
     "coverWidth": 900,
     "coverSource": "First page of each referenced valuation PDF, rendered deterministically by pdftoppm + cwebp; landscape pages are centered on a white portrait canvas without distortion"
@@ -30,8 +30,8 @@ window.RESEARCH_DATA = {
       {
         "code": "HNX-INDEX",
         "close": 227.3,
-        "change": 3.91000000000003,
-        "changePct": 1.75030216213798
+        "change": 3.91,
+        "changePct": 1.7503
       }
     ],
     "breadth": {
@@ -5577,7 +5577,7 @@ window.RESEARCH_DATA = {
       "reportId": "ABB-20261003",
       "close": 13600,
       "changePct": 0.7407,
-      "volume": 620300,
+      "volume": 620784,
       "priceDate": "2026-12-09",
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:ABB~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=ABB",
@@ -5831,7 +5831,7 @@ window.RESEARCH_DATA = {
       "close": 25400,
       "priceDate": "2026-12-09",
       "changePct": 4.5267,
-      "volume": 427300,
+      "volume": 427588,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:BVS~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=BVS",
       "action": {
@@ -5852,7 +5852,7 @@ window.RESEARCH_DATA = {
       "close": 10700,
       "priceDate": "2026-12-09",
       "changePct": 2.8846,
-      "volume": 6009400,
+      "volume": 6013131,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:CEO~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=CEO",
       "action": {
@@ -6112,7 +6112,7 @@ window.RESEARCH_DATA = {
       "close": 14000,
       "priceDate": "2026-12-09",
       "changePct": 0.7194,
-      "volume": 293700,
+      "volume": 293758,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:DDV~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=DDV",
       "action": {
@@ -6259,7 +6259,7 @@ window.RESEARCH_DATA = {
       "close": 13000,
       "priceDate": "2026-12-09",
       "changePct": 0.7752,
-      "volume": 285100,
+      "volume": 285506,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:DRI~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=DRI",
       "action": {
@@ -6308,7 +6308,7 @@ window.RESEARCH_DATA = {
       "close": 12000,
       "priceDate": "2026-12-09",
       "changePct": 0.8403,
-      "volume": 310200,
+      "volume": 310232,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:DXP~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=DXP",
       "action": {
@@ -6430,7 +6430,7 @@ window.RESEARCH_DATA = {
       "close": 8900,
       "priceDate": "2026-12-09",
       "changePct": -1.1111,
-      "volume": 78000,
+      "volume": 78046,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:G36~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=G36",
       "action": {
@@ -6840,7 +6840,7 @@ window.RESEARCH_DATA = {
       "close": 12300,
       "priceDate": "2026-12-09",
       "changePct": 0.8197,
-      "volume": 799100,
+      "volume": 799254,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:HUT~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=HUT",
       "action": {
@@ -6863,7 +6863,7 @@ window.RESEARCH_DATA = {
       "close": 11800,
       "priceDate": "2026-12-09",
       "changePct": 0,
-      "volume": 2800,
+      "volume": 2810,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:ICG~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=ICG",
       "action": {
@@ -6890,7 +6890,7 @@ window.RESEARCH_DATA = {
       "close": 35600,
       "priceDate": "2026-12-09",
       "changePct": -1.1111,
-      "volume": 1333900,
+      "volume": 1335217,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:IDC~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=IDC",
       "action": {
@@ -6996,7 +6996,7 @@ window.RESEARCH_DATA = {
       "close": 96200,
       "priceDate": "2026-12-09",
       "changePct": 1.9068,
-      "volume": 15900,
+      "volume": 16105,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:KSV~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=KSV",
       "action": {
@@ -7172,7 +7172,7 @@ window.RESEARCH_DATA = {
       "close": 57100,
       "priceDate": "2026-12-09",
       "changePct": 1.9643,
-      "volume": 532800,
+      "volume": 534559,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:MSR~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=MSR",
       "action": {
@@ -7400,7 +7400,7 @@ window.RESEARCH_DATA = {
       "close": 11200,
       "priceDate": "2026-12-09",
       "changePct": 0,
-      "volume": 979900,
+      "volume": 982337,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:OIL~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=OIL",
       "action": {
@@ -7556,7 +7556,7 @@ window.RESEARCH_DATA = {
       "close": 42300,
       "priceDate": "2026-12-09",
       "changePct": 0.7143,
-      "volume": 229400,
+      "volume": 229746,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:PHP~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=PHP",
       "action": {
@@ -7610,7 +7610,7 @@ window.RESEARCH_DATA = {
       "close": 18400,
       "priceDate": "2026-12-09",
       "changePct": 0.5464,
-      "volume": 58600,
+      "volume": 58697,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:PLC~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=PLC",
       "action": {
@@ -7714,7 +7714,7 @@ window.RESEARCH_DATA = {
       "close": 15500,
       "priceDate": "2026-12-09",
       "changePct": -1.8987,
-      "volume": 60000,
+      "volume": 60150,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:PVB~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=PVB",
       "action": {
@@ -7741,7 +7741,7 @@ window.RESEARCH_DATA = {
       "close": 9800,
       "priceDate": "2026-12-09",
       "changePct": 2.0833,
-      "volume": 553300,
+      "volume": 553554,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:PVC~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=PVC",
       "action": {
@@ -7818,7 +7818,7 @@ window.RESEARCH_DATA = {
       "close": 26800,
       "priceDate": "2026-12-09",
       "changePct": 0.7519,
-      "volume": 4910700,
+      "volume": 4914501,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:PVS~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=PVS",
       "action": {
@@ -7881,7 +7881,7 @@ window.RESEARCH_DATA = {
       },
       "close": 49500,
       "changePct": -0.8016,
-      "volume": 50600,
+      "volume": 50912,
       "priceDate": "2026-12-09",
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:QNS~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=QNS"
@@ -7993,7 +7993,7 @@ window.RESEARCH_DATA = {
       "close": 12500,
       "priceDate": "2026-12-09",
       "changePct": 5.9322,
-      "volume": 12165400,
+      "volume": 12168882,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:SHS~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=SHS",
       "action": {
@@ -8261,7 +8261,7 @@ window.RESEARCH_DATA = {
       "close": 2400,
       "priceDate": "2026-12-09",
       "changePct": 0,
-      "volume": 1254500,
+      "volume": 1254912,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:TIG~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=TIG",
       "action": {
@@ -8285,7 +8285,7 @@ window.RESEARCH_DATA = {
       "close": 16100,
       "priceDate": "2026-12-09",
       "changePct": 3.2051,
-      "volume": 675700,
+      "volume": 676398,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:TNG~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=TNG",
       "action": {
@@ -8542,7 +8542,7 @@ window.RESEARCH_DATA = {
       "close": 70500,
       "priceDate": "2026-12-09",
       "changePct": -1.5363,
-      "volume": 229500,
+      "volume": 230964,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:VGI~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=VGI",
       "action": {
@@ -8570,7 +8570,7 @@ window.RESEARCH_DATA = {
       "close": 18300,
       "priceDate": "2026-12-09",
       "changePct": 1.6667,
-      "volume": 239800,
+      "volume": 240272,
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:VGS~date:2026-12-09&size=10",
       "priceSourceSecondary": "https://cafef.vn/du-lieu/DuLieu.aspx?cat_id=1009&symbol=VGS",
       "action": {
