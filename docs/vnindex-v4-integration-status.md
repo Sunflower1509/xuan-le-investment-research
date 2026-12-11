@@ -10,3 +10,6 @@ Run: node scripts/vnindex-v4/audit.mjs audit 2026-12-10
 Not implemented: provider adapters and verified source ingestion, private versioned ledger, 250 real sessions, 20 real shadow sessions, full 32 acceptance cases, editorial generation/number parity, publish/dispatch authorization and live deployment. No new AI services or credentials requested. Review branch CI does not publish. Do not merge or enable automation until the remaining acceptance gates are satisfied. Existing production watchdog remains unchanged.
 
 References: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow and https://docs.github.com/en/actions/reference/security/secure-use
+
+## G4 follow-up pilot
+Added an append-only SQLite observation ledger, repository snapshot adapter, synthetic tests and ephemeral real-snapshot probe. See docs/vnindex-v4-ledger-pilot.md. Private persistent deployment, live provider access, independent verification and verified historical backfill remain blocked pending permissions and evidence.

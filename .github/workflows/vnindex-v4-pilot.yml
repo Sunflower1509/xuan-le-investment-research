@@ -20,3 +20,7 @@ jobs:
         run: node --test tests/vnindex-v4.test.mjs
       - name: Read-only integration against existing EOD and archive
         run: node scripts/vnindex-v4/audit.mjs audit 2026-12-10
+      - name: Test private ledger contracts (synthetic fixtures only)
+        run: python3 -B -m unittest discover -s scripts/vnindex-v4 -p test_ledger.py
+      - name: Import existing real EOD snapshot into ephemeral ledger
+        run: python3 -B scripts/vnindex-v4/ledger_probe.py --session 2026-12-10
