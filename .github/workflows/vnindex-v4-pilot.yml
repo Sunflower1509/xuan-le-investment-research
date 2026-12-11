@@ -1,0 +1,22 @@
+name: VNINDEX V4 pilot (read only)
+on:
+  push:
+    branches: [review/vnindex-v4-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/review/vnindex-v4-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Verify Node runtime
+        run: node --version
+      - name: Contract and historical calculation tests
+        run: node --test tests/vnindex-v4.test.mjs
+      - name: Read-only integration against existing EOD and archive
+        run: node scripts/vnindex-v4/audit.mjs audit 2026-12-10
