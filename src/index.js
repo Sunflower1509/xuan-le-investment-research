@@ -28,6 +28,7 @@ import "./data/daily-insights-20261204.js";
 import "./data/daily-insights-20261207.js";
 import "./data/daily-insights-20261208.js";
 import "./data/daily-insights-20261209.js";
+import "./data/daily-insights-20261210.js";
 import "./data/trade-ledger.js";
 import "./scripts/app.js";
 import "./scripts/reference-portfolio.mjs";
