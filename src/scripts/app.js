@@ -493,6 +493,7 @@ import {
 
   const statusText = {
     all: "Tất cả trạng thái",
+    buy: "CÓ MUA (theo báo cáo)",
     wait: "CHỜ / THEO DÕI",
     avoid: "TRÁNH MUA MỚI",
     reject: "LOẠI",
@@ -555,7 +556,8 @@ import {
   };
 
   const saveWatchlist = () => {
-    try { localStorage.setItem("xltvs-watchlist-v1", JSON.stringify([...state.watchlist])); } catch {}
+    try { localStorage.setItem("xltvs-watchlist-v1", JSON.stringify([...state.watchlist])); }
+    catch { toast("Không thể lưu watchlist trên trình duyệt. Thay đổi chỉ có hiệu lực trên trang này."); }
   };
 
   const latestReports = [...latestByTicker.values()].sort((a, b) => b.date.localeCompare(a.date));
@@ -863,21 +865,28 @@ import {
 
   const renderFilters = () => {
     const sectors = ["all", ...new Set([...coverage, ...reports].map((item) => item.sector))];
+    if (!sectors.includes(state.sector) || !Object.prototype.hasOwnProperty.call(statusText, state.status)) {
+      if (!sectors.includes(state.sector)) state.sector = "all";
+      if (!Object.prototype.hasOwnProperty.call(statusText, state.status)) state.status = "all";
+      syncNavigationUrl();
+    }
     refs.sectorFilters.innerHTML = sectors.map((sector) => `<button type="button" data-action="set-sector" data-sector="${escapeHtml(sector)}" aria-pressed="${sector === state.sector}">${sector === "all" ? "Tất cả ngành" : escapeHtml(sector)}</button>`).join("");
     refs.statusFilters.innerHTML = Object.entries(statusText).map(([key, label]) => `<button type="button" data-action="set-status" data-status="${key}" aria-pressed="${key === state.status}">${escapeHtml(label)}</button>`).join("");
   };
 
-  const reportMatches = (report) => {
-    const text = normalize(`${report.ticker} ${report.company} ${report.sector} ${report.recommendation} ${report.exchange}`);
-    return (!state.query || text.includes(normalize(state.query)))
+  const searchKey = (value) => normalize(value).replaceAll("đ", "d").replace(/\s+/g, " ");
+  const reportKeys = new Map(reports.map((r) => [r, searchKey(`${r.ticker} ${r.company} ${r.sector} ${r.recommendation} ${r.exchange}`)]));
+  const coverageKeys = new Map(coverage.map((r) => [r, searchKey(`${r.ticker} ${r.company} ${r.sector} ${r.exchange}`)]));
+
+  const reportMatches = (report, query) => {
+    return (!query || reportKeys.get(report).includes(query))
       && (state.sector === "all" || report.sector === state.sector)
       && (state.status === "all" || report.status === state.status);
   };
 
   const coverageStatus = (item) => latestByTicker.get(item.ticker)?.status || "unreported";
-  const coverageMatches = (item) => {
-    const text = normalize(`${item.ticker} ${item.company} ${item.sector} ${item.exchange}`);
-    return (!state.query || text.includes(normalize(state.query)))
+  const coverageMatches = (item, query) => {
+    return (!query || coverageKeys.get(item).includes(query))
       && (state.sector === "all" || item.sector === state.sector)
       && (state.status === "all" || coverageStatus(item) === state.status)
       && (state.tab !== "watchlist" || state.watchlist.has(item.ticker));
@@ -986,9 +995,21 @@ import {
   };
 
   const renderResearch = () => {
+    const panel = refs.results;
+    panel.id ||= "research-panel";
+    panel.setAttribute("role", "tabpanel");
+    document.querySelectorAll("[data-tab]").forEach((button) => {
+      const selected = button.dataset.tab === state.tab;
+      button.id ||= `research-tab-${button.dataset.tab}`;
+      button.tabIndex = selected ? 0 : -1;
+      button.setAttribute("aria-selected", String(selected));
+      button.setAttribute("aria-controls", panel.id);
+      if (selected) panel.setAttribute("aria-labelledby", button.id);
+    });
+    const query = searchKey(state.query);
     let items;
-    if (state.tab === "reports") items = sortReports(reports.filter(reportMatches));
-    else items = sortCoverage(coverage.filter(coverageMatches));
+    if (state.tab === "reports") items = sortReports(reports.filter((item) => reportMatches(item, query)));
+    else items = sortCoverage(coverage.filter((item) => coverageMatches(item, query)));
 
     const allowedSizes = researchPageSizes(state.tab);
     state.researchPageSize = normalizePageSize(state.researchPageSize, allowedSizes, defaultResearchPageSize(state.tab));
@@ -1034,8 +1055,17 @@ import {
     state.researchPage = 1;
     state.researchPageSize = defaultResearchPageSize(state.tab);
     if (refs.sort) refs.sort.value = state.sort;
-    document.querySelectorAll("[data-tab]").forEach((button) => button.setAttribute("aria-selected", String(button.dataset.tab === state.tab)));
+
     renderResearch();
+  };
+
+  const focusTicker = (ticker) => {
+    state.sector = state.status = "all";
+    refs.search.value = state.query = ticker;
+    renderFilters();
+    setTab("coverage");
+    syncNavigationUrl({ push: true });
+    document.querySelector("#research")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const resetFilters = () => {
@@ -1060,6 +1090,12 @@ import {
       toast(`${ticker} đã được thêm vào watchlist.`);
     }
     saveWatchlist();
+    const button = refs.reportDialogContent.querySelector('[data-action="toggle-watch"]');
+    if (button && button.dataset.ticker === ticker) {
+      const watched = state.watchlist.has(ticker);
+      button.setAttribute("aria-pressed", String(watched));
+      button.lastChild.textContent = watched ? "Bỏ khỏi watchlist" : "Thêm watchlist";
+    }
     updateWatchlistCounts();
     renderResearch();
     if (refs.watchlistDialog.open) renderWatchlistDialog();
@@ -1112,7 +1148,7 @@ import {
       </div>
       <div class="dialog-actions">
         <a class="button button-primary" href="${escapeHtml(report.file)}" target="_blank" rel="noreferrer"><svg><use href="#i-file"></use></svg>Mở báo cáo PDF</a>
-        <button class="button button-secondary" type="button" data-action="toggle-watch" data-ticker="${escapeHtml(report.ticker)}"><svg><use href="#i-star"></use></svg>${watched ? "Bỏ khỏi watchlist" : "Thêm watchlist"}</button>
+        <button class="button button-secondary" type="button" aria-pressed="${watched}" data-action="toggle-watch" data-ticker="${escapeHtml(report.ticker)}"><svg><use href="#i-star"></use></svg>${watched ? "Bỏ khỏi watchlist" : "Thêm watchlist"}</button>
         ${isTrading ? "" : `<button class="button button-secondary" type="button" data-action="toggle-compare" data-id="${escapeHtml(report.id)}"><svg><use href="#i-compare"></use></svg>${compared ? "Bỏ so sánh" : "Thêm so sánh"}</button>`}
         <button class="button button-secondary" type="button" data-action="share-report" data-id="${escapeHtml(report.id)}"><svg><use href="#i-share"></use></svg>Chia sẻ</button>
       </div>`;
@@ -1149,8 +1185,8 @@ import {
   };
 
   const renderCommandResults = (query = "") => {
-    const normalized = normalize(query);
-    const items = coverage.filter((item) => !normalized || normalize(`${item.ticker} ${item.company} ${item.sector}`).includes(normalized)).slice(0, 9);
+    const normalized = searchKey(query);
+    const items = coverage.filter((item) => !normalized || coverageKeys.get(item).includes(normalized)).slice(0, 9);
     refs.commandResults.innerHTML = `<p class="command-group-label">${normalized ? "Kết quả tìm kiếm" : "Mã nghiên cứu"}</p>${items.map((item) => {
       const report = item.reportId ? reportById.get(item.reportId) : null;
       return `<button class="command-item" type="button" data-action="command-select" data-ticker="${escapeHtml(item.ticker)}" data-id="${escapeHtml(item.reportId || "")}"><span class="command-item-code">${escapeHtml(item.ticker)}</span><span><strong>${escapeHtml(item.company)}</strong><span>${escapeHtml(item.sector)} • ${escapeHtml(item.exchange)}</span></span><small>${report ? escapeHtml(report.recommendation) : "Chưa có PDF"}</small></button>`;
@@ -1231,32 +1267,21 @@ import {
     }
     if (action === "no-report") toast("Mã này đã được phân tích nhưng chưa có báo cáo PDF trong thư viện.");
     if (action === "focus-ticker") {
-      setTab("coverage");
-      state.query = target.dataset.ticker;
-      state.researchPage = 1;
-      refs.search.value = state.query;
-      syncNavigationUrl({ push: true });
-      renderResearch();
-      document.querySelector("#research")?.scrollIntoView({ behavior: "smooth" });
+      focusTicker(target.dataset.ticker);
     }
     if (action === "command-select") {
       refs.commandDialog.close();
       if (target.dataset.id) openReport(target.dataset.id);
       else {
-        setTab("coverage");
-        state.query = target.dataset.ticker;
-        state.researchPage = 1;
-        refs.search.value = state.query;
-        syncNavigationUrl({ push: true });
-        renderResearch();
-        document.querySelector("#research")?.scrollIntoView({ behavior: "smooth" });
+        focusTicker(target.dataset.ticker);
       }
     }
   });
 
-  document.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", () => { setTab(button.dataset.tab); syncNavigationUrl({ push: true }); }));
-  document.querySelector(".ledger-tabs")?.addEventListener("keydown", (event) => {
-    const tabs = [...event.currentTarget.querySelectorAll("[data-ledger-tab]")];
+  document.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", () => { if (button.dataset.tab === state.tab) return; setTab(button.dataset.tab); syncNavigationUrl({ push: true }); }));
+  const navigateTabs = (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const tabs = [...event.currentTarget.querySelectorAll("[role=tab]")];
     const current = tabs.indexOf(document.activeElement);
     if (current < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
@@ -1265,7 +1290,8 @@ import {
         : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
     tabs[next].click();
     tabs[next].focus();
-  });
+  };
+  document.querySelectorAll(".ledger-tabs, .research-tabs").forEach((list) => list.addEventListener("keydown", navigateTabs));
   refs.search.value = state.query;
   refs.search.addEventListener("input", () => {
     state.query = refs.search.value;
@@ -1302,7 +1328,7 @@ import {
     applyNavigationStateFromUrl();
     refs.search.value = state.query;
     refs.sort.value = state.sort;
-    document.querySelectorAll("[data-tab]").forEach((button) => button.setAttribute("aria-selected", String(button.dataset.tab === state.tab)));
+
     renderFilters();
     renderActionRadar();
     renderResearch();
