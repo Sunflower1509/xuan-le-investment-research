@@ -7,6 +7,9 @@ on:
       - "qa/market-brief-watchdog.mjs"
       - "tests/market-brief-watchdog.test.mjs"
       - "qa/visual/market-brief-live.mjs"
+      - "qa/session-review.mjs"
+      - "qa/session-baseline.json"
+      - "tests/session-review.test.mjs"
   schedule:
     - cron: "37 11 * * 1-5" # 18:37 Vietnam
     - cron: "17 13 * * 1-5" # 20:17 Vietnam
@@ -17,6 +20,18 @@ concurrency:
   group: market-brief-watchdog
   cancel-in-progress: false
 jobs:
+  session-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: node --test tests/session-review.test.mjs tests/sop-preflight.test.mjs
+      - run: node qa/session-review.mjs
+        if: always()
   freshness:
     runs-on: ubuntu-latest
     timeout-minutes: 15

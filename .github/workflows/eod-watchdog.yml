@@ -23,7 +23,7 @@ jobs:
   watchdog:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Check out default branch
         uses: actions/checkout@v5
@@ -122,6 +122,25 @@ jobs:
           done
           gh workflow run pages.yml --ref main
           echo "Dispatched Pages-only recovery from verified repository data."
+
+      - name: Verify public EOD after recovery or overlapping run
+        if: steps.freshness.outputs.stale == 'true' || steps.live.outputs.needs_pages == 'true'
+        env:
+          RECOVERY_DATE: ${{ steps.freshness.outputs.target }}
+        run: node qa/session-review.mjs --wait
+
+      - name: Read latest main after public update
+        if: steps.freshness.outputs.stale == 'true' || steps.live.outputs.needs_pages == 'true'
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Verify recovered repository and ledger
+        if: steps.freshness.outputs.stale == 'true' || steps.live.outputs.needs_pages == 'true'
+        env:
+          RECOVERY_DATE: ${{ steps.freshness.outputs.target }}
+        run: node qa/session-review.mjs
 
       - name: Market closed - watchdog no-op
         if: steps.freshness.outputs.market_open == 'false'

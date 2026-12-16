@@ -1,6 +1,6 @@
 # SOP-07 · Xử lý sự cố, đính chính và phục hồi
 
-[Hướng dẫn chung](../AGENTS.md) · Phiên bản 1.0 · 16/12/2026
+[Hướng dẫn chung](../AGENTS.md) · Phiên bản 1.1 · 17/12/2026
 
 **Ưu tiên** — Giữ bản dữ liệu hợp lệ gần nhất, ngăn sai lệch lan sang nhận định và sổ, bảo toàn bằng chứng. Chỉ thực hiện thao tác ghi trong phạm vi đã được giao.
 
@@ -44,3 +44,7 @@ Lưu thời điểm Việt Nam, phiên, mã, URL, SHA trước và sau, run ID, 
 - Bài kiểm thử bổ sung, cách phòng ngừa và phần còn phải theo dõi.
 
 Nếu chưa xác minh được, ghi **chưa phục hồi xong** và nêu chính xác bước còn vướng.
+
+## Xác minh sau khi yêu cầu phục hồi
+
+Xem [đối soát Đợt 3](PHASE-3.md). Khi phải chạy lại hoặc có tác vụ trùng, watchdog kiểm tra ngày EOD công khai tối đa 15 lần, cách nhau 30 giây, rồi đọc lại main và sổ. Nếu quá hạn, mở Actions kiểm tra tác vụ đang chạy trước khi thử lại. Nếu web đi trước hoặc mất nhãn ngày, dừng và đối chiếu SHA. Chỉ đóng sự cố sau khi xác minh thêm đúng gói JS và bài nhận định bằng market-brief-watchdog. Ghi giờ phát hiện, SHA, link lần chạy và giờ xác nhận.
