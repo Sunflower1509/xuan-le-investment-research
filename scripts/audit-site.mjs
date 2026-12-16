@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { preflight, historyGuard, logWarnings } from "./sop-preflight.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -83,6 +84,20 @@ try {
   ledger = JSON.parse(readText("src/data/trade-ledger.json"));
 } catch (error) {
   fail("Dữ liệu", error.message);
+}
+
+// Shared blocking SOP gate runs before persistence and deployment on both paths.
+if (research && daily && ledger) {
+  try {
+    const nt2 = JSON.parse(readText("src/data/individual-nt2-eod.json"));
+    const result = preflight({research,daily,ledger,nt2});
+    logWarnings(result.warnings);
+    if (process.env.GITHUB_ACTIONS === "true") result.errors.push(...historyGuard(ledger,research));
+    result.errors.forEach(message => fail("SOP BLOCK", message));
+    console.log("SOP preflight: "+result.errors.length+" blocking, "+result.warnings.length+" warnings");
+  } catch (error) {
+    fail("SOP preflight", error.message);
+  }
 }
 
 // Public reference portfolio must remain separate from valuation actions and the trade ledger.

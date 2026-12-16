@@ -1,6 +1,6 @@
 # SOP-06 · Kiểm toán hệ thống và nghiệm thu xuất bản
 
-[Hướng dẫn chung](../AGENTS.md) · Phiên bản 1.0 · 16/12/2026
+[Hướng dẫn chung](../AGENTS.md) · Phiên bản 1.1 · 16/12/2026
 
 **Mục tiêu** — Kết quả có thể kiểm tra lại bằng SHA, URL lần chạy, bằng chứng hiển thị và danh sách phần chưa thử. Tách kiểm tra trước đăng với xác minh sau đăng.
 
@@ -12,6 +12,29 @@
 | Bài, báo cáo, dữ liệu hoặc mã chạy | Kiểm thử Node, build, kiểm tra tài nguyên, thử tính năng liên quan và xác minh website sau đăng |
 | Sổ, điều kiện giá, chính sách thoát | Thêm đối soát sự kiện và chạy lặp trên bản sao theo [SOP-04](SOP-04-TRADE-LEDGER.md) |
 | Kiểm toán toàn diện | Tất cả phần trên, lịch vận hành, hiệu năng, tương thích, sai lệch và phục hồi thử |
+
+## Kiểm tra tự động trước khi đăng
+
+Chạy từ thư mục gốc bằng Node.js 22. Các lệnh dưới đây chỉ đọc dữ liệu, không phát hành hay ghi sổ.
+
+~~~bash
+node scripts/sop-preflight.mjs
+node --test tests/sop-preflight.test.mjs
+~~~
+
+Lệnh đầu kiểm tra dữ liệu trong bản làm việc. Để kiểm tra toàn bộ, chạy tiếp các bước bên dưới. Cả pages.yml và eod-daily.yml đều chạy scripts/audit-site.mjs trước bước lưu trạng thái và triển khai. Trong GitHub Actions, bước này còn đối chiếu Git với HEAD trước các thay đổi của CI và commit cha. Cần lịch sử ít nhất hai commit.
+
+| Kết quả log | Xử lý |
+|---|---|
+| SOP BLOCK hoặc SOP preflight báo lỗi | Dừng phát hành. Đọc mã lỗi và mã cổ phiếu, ngày hoặc ID sau dấu phân cách. Sửa dữ liệu gốc theo SOP tương ứng rồi chạy lại. |
+| BRIEF_PENDING | Giá đã lên phiên mới, còn chờ bài. Bài thiếu vẫn được tác vụ giám sát nhận định kiểm tra riêng. |
+| LEGACY_PRICE_DATE hoặc LEGACY_ELIGIBILITY | Thiếu trường ở đúng phiên bản cũ được liệt kê. Đối chiếu PDF trước khi bổ sung. Không mở rộng ngoại lệ cho bản mới. |
+| RISK_GT_7, T1_LT_2R, STOP_INSIDE_ZONE, REVIEW_EXPIRY | Rà soát theo SOP-04. Không tự sửa khuyến nghị hay biến cảnh báo thành tín hiệu. |
+| LEDGER_HISTORY, LEDGER_REWRITE, PDF_HISTORY, REPORT_ROLLBACK, EOD_ROLLBACK | Đối chiếu SHA, phiên bản và tệp bị ảnh hưởng theo SOP-07. Không xóa lịch sử hoặc đổi chuẩn để che lỗi. |
+
+scripts/sop-baseline.json ghi mốc bảo toàn ban đầu gồm mã, ID bản tin, số sự kiện và SHA-256 phần đầu sổ đã chuẩn hóa thứ tự khóa. Được phép bổ sung dữ liệu mới. Không tự tạo lại mốc sau mỗi lần chạy. Khi có đính chính lịch sử được chủ website phê duyệt, đối chiếu bằng chứng và lập bản sửa có kiểm thử riêng. Lịch sử Git hai commit không thay thế sao lưu.
+
+Kiểm tra chỉ số bài cùng phiên dùng VN-INDEX theo định dạng Việt Nam, ví dụ 1.657,60. Chênh lệch cho phép của giá đóng cửa là nửa đơn vị chữ số thập phân thứ hai cộng sai số máy. Tỷ lệ hiển thị được đối chiếu khi tách được trường phần trăm. Chưa có dữ liệu chỉ số lịch sử thì không tự xác nhận số liệu bài cũ. Phải đọc nguồn để xác minh nội dung, quyền phát hành, giả định định giá và các nhận định định tính.
 
 ## 2. Chuẩn bị và kiểm thử
 
