@@ -147,6 +147,6 @@ async function main(){
       if(!response.ok)throw new Error("BRIEF_LIVE_HTTP_"+response.status);
       assertLiveBundle(Buffer.from(await response.arrayBuffer()),hash,state.id);
       console.log(JSON.stringify({ok:true,...state,sha256:hash,gapStart:GAP_START,check:"calendar + verified EOD + archive continuity + public HTML fingerprint + exact JS hash; not editorial or browser rendering validation"}));
-  },{onRetry:(error,attempt,total)=>console.warn("BRIEF_LIVE_RETRY "+attempt+"/"+total+": "+error.message)});
+  },{attempts:process.env.GITHUB_EVENT_NAME==="push"?40:12,onRetry:(error,attempt,total)=>console.warn("BRIEF_LIVE_RETRY "+attempt+"/"+total+": "+error.message)});
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await main();

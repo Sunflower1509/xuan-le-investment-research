@@ -134,14 +134,15 @@ jobs:
 
           const url = `https://api-finfo.vndirect.com.vn/v4/vnmarket_prices?sort=code&q=date:${date}&size=500`;
           const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-          const finite = (value) => Number.isFinite(Number(value)) ? Number(value) : null;
+          const finite = (value) => (typeof value === 'number' || (typeof value === 'string' && value.trim() !== ''))
+            && Number.isFinite(Number(value)) ? Number(value) : null;
           const key = (row) => String(row?.code || row?.indexCode || row?.symbol || '').toUpperCase();
           const parseIndex = (row, label) => {
             if (!row) throw new Error(`Missing ${label}`);
             const close = finite(row.close ?? row.index ?? row.value);
             const change = finite(row.change ?? row.changeValue);
             const changePct = finite(row.pctChange ?? row.changePct ?? row.percentChange);
-            if (close === null || change === null || changePct === null) throw new Error(`Incomplete ${label}`);
+            if (!(close > 0) || change === null || changePct === null || (row.date != null && String(row.date).slice(0,10) !== date)) throw new Error(`Incomplete ${label}`);
             return { code: label, close, change, changePct };
           };
 
@@ -164,7 +165,7 @@ jobs:
               const unchanged = finite(vn?.nmNoChange ?? vn?.noChange ?? vn?.unchanged ?? vn?.reference);
               const decline = finite(vn?.nmDeclines ?? vn?.declines ?? vn?.decline ?? vn?.down);
               const floor = finite(vn?.nmFloors ?? vn?.floorStocks ?? vn?.floors ?? vn?.floor);
-              if ([advance, unchanged, decline, floor].some((value) => value === null)) throw new Error('HOSE breadth unavailable');
+              if ([advance, unchanged, decline, floor].some((value) => !Number.isSafeInteger(value) || value < 0) || floor > decline) throw new Error('HOSE breadth unavailable');
               locked = {
                 date,
                 status: 'Đã khóa EOD — VNDIRECT Finfo',

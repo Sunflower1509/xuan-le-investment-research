@@ -1,3 +1,4 @@
+import { isTradingDay, expectedTradingDate } from "../qa/market-brief-watchdog.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -70,7 +71,7 @@ test("EOD persistence handles concurrent maintenance without stale deployment", 
 test("EOD watchdog skips closed sessions and duplicate recovery dispatches", () => {
   const workflow = read(".github/workflows/eod-watchdog.yml");
   assert.match(workflow, /group:\s*eod-watchdog-\$\{\{ github\.ref \}\}/);
-  assert.match(workflow, /holidays2026 = new Set/);
+  assert.ok(workflow.includes("const target = expectedTradingDate(now)"));
   assert.match(workflow, /market_open=/);
   assert.match(workflow, /Market closed - watchdog no-op/);
   assert.match(workflow, /Verified EOD workflow already active; skip duplicate recovery dispatch/);
@@ -116,8 +117,14 @@ test("Automatic EOD push respects last completed trading session before 15:15", 
  test("2026 Vietnam Culture Day closure is recognized by both EOD and watchdog", () => {
   const daily = read(".github/workflows/eod-daily.yml");
   const watchdog = read(".github/workflows/eod-watchdog.yml");
-  assert.match(daily, /OFFICIAL_TRADING_HOLIDAYS_2026="[^"\n]* 2026-11-24 /);
-  assert.match(watchdog, /holidays2026 = new Set\(\[[\s\S]*?'2026-11-24'[\s\S]*?\]\)/);
+  for (const workflow of [daily,watchdog]) {
+    assert.ok(workflow.includes("qa/market-brief-watchdog.mjs"));
+    assert.ok(workflow.includes("isTradingDay("));
+  }
+  assert.equal(isTradingDay("2026-11-24"),false);
+  assert.equal(isTradingDay("2027-11-24"),false);
+  assert.equal(expectedTradingDate(new Date("2026-11-24T10:00:00Z")),"2026-11-23");
+  assert.equal(expectedTradingDate(new Date("2027-11-24T10:00:00Z")),"2027-11-23");
 });
 
 
