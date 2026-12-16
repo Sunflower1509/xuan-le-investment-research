@@ -1,0 +1,34 @@
+name: Safari live page check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/safari-live.yml']
+permissions: {}
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - name: Check installed Safari using WebDriver
+        run: |
+          python3 -m venv "$RUNNER_TEMP/safari"
+          source "$RUNNER_TEMP/safari/bin/activate"
+          pip install -q selenium==4.35.0
+          python - <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          from selenium.webdriver.support import expected_conditions as EC
+          with webdriver.Safari() as driver:
+              print("Safari version",driver.capabilities["browserVersion"])
+              driver.set_page_load_timeout(70)
+              driver.get("https://sunflower1509.github.io/xuan-le-investment-research/")
+              find=lambda css: WebDriverWait(driver,15).until(EC.element_to_be_clickable((By.CSS_SELECTOR,css)))
+              find("[data-tab=coverage]").click()
+              find("#research-search").send_keys("dau tu")
+              result=find("[data-role=results-summary]").text
+              print("Safari result",result)
+              assert "mã cổ phiếu" in result and not result.startswith("0 ")
+              assert driver.execute_script("return document.documentElement.scrollWidth <= innerWidth+1")
+          PY
