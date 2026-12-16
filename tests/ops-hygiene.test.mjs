@@ -137,13 +137,16 @@ test("Pages deploy waits for a unique visible artifact scoped to the current att
 });
 
 
-test("EOD schedules and fail-closed branch use the declared UTC first-pass cron",()=>{
+test("EOD schedules and fail-closed branch use the declared Vietnam first-pass cron",()=>{
   const eod=read(".github/workflows/eod-daily.yml");
-  assert.ok(eod.includes('cron: "27 8 * * 1-5"'));
-  assert.ok(eod.includes('cron: "7 9 * * 1-5"'));
-  assert.ok(eod.includes("github.event.schedule == '27 8 * * 1-5'"));
-  assert.ok(eod.includes("github.event.schedule != '27 8 * * 1-5'"));
-  assert.ok(!eod.includes("github.event.schedule == '27 15 * * 1-5'"));
+  assert.ok(eod.includes('cron: "27 15 * * 1-5"'));
+  assert.ok(eod.includes('cron: "7 16 * * 1-5"'));
+  assert.ok(eod.includes("github.event.schedule == '27 15 * * 1-5'"));
+  assert.ok(eod.includes("github.event.schedule != '27 15 * * 1-5'"));
+  assert.ok(!eod.includes("github.event.schedule == '27 8 * * 1-5'"));
+  assert.ok(eod.includes('cron: "17 17 * * 1-5"'));
+  assert.ok(eod.includes('cron: "17 19 * * 1-5"'));
+  assert.equal((eod.match(/timezone: "Asia\/Ho_Chi_Minh"/g) || []).length, 4);
 });
 test("production workflows cannot execute on feature branches",()=>{
   for(const file of ["pages.yml","eod-daily.yml","eod-watchdog.yml"]){
