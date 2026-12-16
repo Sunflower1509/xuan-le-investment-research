@@ -511,6 +511,20 @@ import {
     return `≥ ${number(trigger.price)}`;
   };
 
+  const riskScenario = (action) => {
+    const zone = triggerDisplayModel(action);
+    if (zone?.kind !== "range" || !Number.isFinite(action.stop) || action.stop <= 0) return "";
+    const risk = zone.high - action.stop;
+    if (risk <= 0) return "Không tính R/R vì stop không thấp hơn cận trên vùng mua.";
+    const parts = [`Giả định vào tại cận trên ${number(zone.high)}, stop ${number(action.stop)} (rủi ro ${decimal(100 * risk / zone.high, 2)}%).`];
+    if (Array.isArray(action.targets)) action.targets.forEach((target, index) => {
+      if (Number.isFinite(target) && target > zone.high) parts.push(`T${index + 1} ${number(target)} = ${decimal((target - zone.high) / risk, 2)}R.`);
+    });
+    if (zone.low <= action.stop) parts.push("Stop nằm trong vùng mua. Không áp dụng phép tính này cho giá vào bằng hoặc thấp hơn stop.");
+    parts.push("Minh họa trước phí và thuế, không phải tín hiệu mua.");
+    return parts.join(" ");
+  };
+
   const priorityUniverse = buildPriorityUniverse(coverage, priorityContext);
   const priorityRank = new Map(priorityUniverse.map((item, index) => [item.ticker, index + 1]));
 
@@ -1119,6 +1133,8 @@ import {
     const action = reportAction(report, quote);
     const quoteWithAction = { ...quote, action };
     const liveGap = reportUpside(report, quote);
+    const scenario = isTrading ? "" : riskScenario(action);
+    const exactBase = valuationBase(report, action || {});
     const watched = state.watchlist.has(report.ticker);
     const compared = state.compare.has(report.id);
     const metrics = isTrading
@@ -1132,8 +1148,8 @@ import {
           <div class="dialog-metric"><span>Giá tại ngày định giá</span><strong>${number(report.marketPrice)}</strong><small>${date(report.marketPriceDate || report.date)}</small></div>
           <div class="dialog-metric emphasis"><span>${escapeHtml(valueLabel(report))}</span><strong>${number(report.baseValue)}</strong></div>
           <div class="dialog-metric"><span>Vùng giá trị hợp lý</span><strong>${number(report.rangeLow)}–${number(report.rangeHigh)}</strong></div>
-          <div class="dialog-metric emphasis"><span>Upside tới định giá cơ sở</span><strong>${Number.isFinite(liveGap) ? signedPercent(liveGap) : "—"}</strong><small>từ giá hiển thị có ngày nguồn</small></div>
-          <div class="dialog-metric"><span>Vùng mua đã khóa</span><strong>${Number.isFinite(action?.zoneLow) ? `${actionTriggerText(action)}` : "—"}</strong><small>${action?.basisDate ? date(action.basisDate) : "—"}</small></div>`;
+          <div class="dialog-metric emphasis"><span>Upside tới định giá cơ sở</span><strong>${Number.isFinite(liveGap) ? signedPercent(liveGap) : "—"}</strong><small>${exactBase && exactBase !== report.baseValue ? `Tính theo giá trị chưa làm tròn ${number(exactBase)}` : "từ giá hiển thị có ngày nguồn"}</small></div>
+          <div class="dialog-metric"><span>Vùng mua đã khóa</span><strong>${actionTriggerText(action)}</strong><small>${action?.basisDate ? date(action.basisDate) : "—"}</small></div>`;
     const condition = isTrading
       ? `Chỉ xem xét vùng ${number(report.tradeZoneLow)}–${number(report.tradeZoneHigh)} khi cấu trúc giá và dòng tiền xác nhận; stop tham khảo ${number(report.stop)}. Mục tiêu kỹ thuật không được dùng làm giá trị cơ sở.`
       : action?.condition || "Xem trong báo cáo PDF";
@@ -1145,7 +1161,7 @@ import {
         <div class="dialog-metrics">
           ${metrics}
         </div>
-        <div class="dialog-thesis"><h3>${isTrading ? "Kịch bản giao dịch và kỷ luật" : "Luận điểm và điều kiện"}</h3><p>${escapeHtml(report.summary)}</p><dl><div><dt>Khuyến nghị gốc</dt><dd>${escapeHtml(report.recommendation)}</dd></div><div><dt>Trạng thái theo giá nguồn</dt><dd>${escapeHtml(relationLabel(quoteWithAction))}</dd></div><div><dt>Điều kiện</dt><dd>${escapeHtml(condition)}</dd></div><div><dt>Phương pháp</dt><dd>${escapeHtml(report.method || "Xem trong báo cáo PDF")}</dd></div></dl></div>
+        <div class="dialog-thesis"><h3>${isTrading ? "Kịch bản giao dịch và kỷ luật" : "Luận điểm và điều kiện"}</h3><p>${escapeHtml(report.summary)}</p><dl><div><dt>Khuyến nghị gốc</dt><dd>${escapeHtml(report.recommendation)}</dd></div><div><dt>Trạng thái theo giá nguồn</dt><dd>${escapeHtml(relationLabel(quoteWithAction))}</dd></div><div><dt>Điều kiện</dt><dd>${escapeHtml(condition)}</dd></div>${scenario ? `<div><dt>Rủi ro và mục tiêu</dt><dd>${escapeHtml(scenario)}</dd></div>` : ""}<div><dt>Phương pháp</dt><dd>${escapeHtml(report.method || "Xem trong báo cáo PDF")}</dd></div></dl></div>
       </div>
       <div class="dialog-actions">
         <a class="button button-primary" href="${escapeHtml(report.file)}" target="_blank" rel="noreferrer"><svg><use href="#i-file"></use></svg>Mở báo cáo PDF</a>
@@ -1168,7 +1184,7 @@ import {
       ["Định giá cơ sở", (r) => `${escapeHtml(valueLabel(r))}: ${number(r.baseValue)}`],
       ["Vùng mua đã khóa", (r) => {
         const action = reportAction(r);
-        return action?.zoneLow ? `${actionTriggerText(action)}` : "—";
+        return actionTriggerText(action);
       }],
       ["Vùng giá trị", (r) => `${number(r.rangeLow)}–${number(r.rangeHigh)}`],
       ["Phương pháp", (r) => escapeHtml(r.method || "Xem trong PDF")],
