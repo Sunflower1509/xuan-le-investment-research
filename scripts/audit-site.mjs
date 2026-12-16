@@ -162,7 +162,7 @@ if (!research || typeof research !== "object") {
   assertUnique(reports.map((report) => report.id), "Report id");
   assertUnique(reports.map((report) => `${report.ticker}:${report.reportType || "valuation"}:${report.date}`), "Report edition");
   assertUnique(coverage.map((item) => item.ticker), "Coverage ticker");
-  const reportIds = new Set(reports.map((report) => report.id));
+
   const valuationReports = reports.filter((report) => report.reportType !== "trading");
   const coverageByTickerAudit = new Map(coverage.map((item) => [item.ticker, item]));
   assertUnique(valuationReports.map((report) => report.ticker), "Valuation ticker");
@@ -208,7 +208,7 @@ if (!research || typeof research !== "object") {
     if (!isIsoDate(item.priceDate) || item.priceDate !== research.meta?.updated) fail(scope, `priceDate phải trùng meta.updated (${research.meta?.updated})`);
     if (!isHttps(item.priceSource)) fail(scope, "priceSource phải là HTTPS hợp lệ");
     if (item.priceSourceSecondary && !isHttps(item.priceSourceSecondary)) fail(scope, "priceSourceSecondary phải là HTTPS hợp lệ");
-    if (item.reportId && !reportIds.has(item.reportId)) fail(scope, `reportId không tồn tại: ${item.reportId}`);
+    if (item.reportId && !reports.some(r => r.id === item.reportId && r.ticker === item.ticker)) fail(scope, `reportId không tồn tại hoặc sai mã: ${item.reportId}`);
     if (item.action?.eligibility === "active") {
       if (!parseActionTrigger(item.action)) fail(scope, "điều kiện kích hoạt active không hợp lệ theo shared Trigger Engine");
       if (!isIsoDate(item.action.basisDate)) fail(scope, "basisDate của điều kiện active không hợp lệ");
@@ -243,6 +243,8 @@ if (!daily || typeof daily !== "object") {
   if (latestEntryDate && daily.updated !== latestEntryDate) {
     fail("Nhận định ngày", `updated ${daily.updated || "trống"} không khớp bản mới nhất ${latestEntryDate}`);
   }
+  if (latestEntryDate > research?.meta?.updated) fail("Nhận định ngày", "Bản tin vượt phiên EOD đã khóa");
+  if (latestEntryDate < research?.meta?.updated) console.warn("::warning::Bản tin mới nhất " + latestEntryDate + " đang chờ cập nhật theo EOD " + research.meta.updated);
   try { validatePublishedBriefs(daily); } catch (error) { fail("Nhận định trước triển khai", error.message); }
   entries.forEach((entry) => {
     const scope = `Nhận định ${entry.date || entry.id || "không rõ"}`;

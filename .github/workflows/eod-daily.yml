@@ -90,11 +90,8 @@ jobs:
             exit 2
           fi
 
-          # Official 2026 exchange closures, sourced from HNX/HOSE/VSDC notices.
-          # HNX annual calendar: https://hnx.vn/en-gb/chi-tiet-lich-nghi-gd-60021971.html?_page=1
-          # HNX New-Year adjustment: https://www.gov.hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60022084.html?_page=1
-          # 24/11: Ngày Văn hóa Việt Nam — HOSE thông báo 11/11/2026, VSDC: https://vsdc.vn/vi/ad/202680
-          OFFICIAL_TRADING_HOLIDAYS_2026=" 2026-01-01 2026-01-02 2026-02-16 2026-02-17 2026-02-18 2026-02-19 2026-02-20 2026-04-27 2026-04-30 2026-05-01 2026-08-31 2026-09-01 2026-09-02 2026-11-24 "
+          # Refuse invalid dates and unknown calendar years before calling vendors.
+          open="$(node --input-type=module -e 'import {isTradingDay} from "./qa/market-brief-watchdog.mjs"; console.log(isTradingDay(process.argv[1]))' "$RESOLVED_DATE")"
           weekday="$(TZ=Asia/Ho_Chi_Minh date -d "$RESOLVED_DATE" +%u)"
           if (( 10#$weekday >= 6 )); then
             echo "Resolved EOD target $RESOLVED_DATE is a weekend; safe no-op."
@@ -103,8 +100,8 @@ jobs:
             echo "reason=weekend" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [[ "$OFFICIAL_TRADING_HOLIDAYS_2026" == *" $RESOLVED_DATE "* ]]; then
-            echo "Resolved EOD target $RESOLVED_DATE is an official 2026 trading holiday; safe no-op."
+          if [[ "$open" != true ]]; then
+            echo "Resolved EOD target $RESOLVED_DATE is an official trading holiday; safe no-op."
             echo "status=market-closed" >> "$GITHUB_OUTPUT"
             echo "date=$RESOLVED_DATE" >> "$GITHUB_OUTPUT"
             echo "reason=official-trading-holiday" >> "$GITHUB_OUTPUT"

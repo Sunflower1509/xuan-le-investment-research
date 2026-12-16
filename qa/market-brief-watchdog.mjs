@@ -10,18 +10,21 @@ const iso = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
   Number.isFinite(Date.parse(s+"T00:00:00Z")) &&
   new Date(s+"T00:00:00Z").toISOString().slice(0,10)===s;
 const HOLIDAYS_2026 = new Set(["2026-01-01","2026-01-02","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-04-27","2026-04-30","2026-05-01","2026-08-31","2026-09-01","2026-09-02","2026-11-24"]);
+// HOSE announcement 11 December 2026, 2027 trading holidays.
+const HOLIDAYS_2027 = new Set(["2027-01-01","2027-02-04","2027-02-05","2027-02-08","2027-02-09","2027-02-10","2027-04-16","2027-04-30","2027-05-03","2027-07-27","2027-09-02","2027-09-03","2027-11-24"]);
+const calendars = new Map([["2026",HOLIDAYS_2026],["2027",HOLIDAYS_2027]]);
 const GAP_START="2026-12-01"; // recovery baseline; do not infer older archive completeness
 const shift=(day,n)=>{const d=new Date(day+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
 export function isTradingDay(day){
-  if(!iso(day)||!day.startsWith("2026-")) throw new Error("TRADING_CALENDAR_NOT_VERIFIED: "+day);
+  if(!iso(day)||!calendars.has(day.slice(0,4))) throw new Error("TRADING_CALENDAR_NOT_VERIFIED: "+day);
   const w=new Date(day+"T12:00:00Z").getUTCDay();
-  return w!==0&&w!==6&&!HOLIDAYS_2026.has(day);
+  return w!==0&&w!==6&&!calendars.get(day.slice(0,4)).has(day);
 }
 export function expectedTradingDate(now=new Date()){
   const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ho_Chi_Minh",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);
   const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
   let target=p.year+"-"+p.month+"-"+p.day;
-  if(!target.startsWith("2026-"))throw new Error("TRADING_CALENDAR_NOT_VERIFIED: "+target);
+  if(!calendars.has(target.slice(0,4)))throw new Error("TRADING_CALENDAR_NOT_VERIFIED: "+target);
   if(Number(p.hour)*60+Number(p.minute)<15*60+15)target=shift(target,-1);
   while(!isTradingDay(target))target=shift(target,-1);
   return target;

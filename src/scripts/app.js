@@ -343,7 +343,7 @@ import {
     if (refs.dailyIssueCount) refs.dailyIssueCount.textContent = dailyEntries.length;
     refs.dailyArchive.innerHTML = dailyEntries.map((item, index) => `
       <button class="daily-archive-item${item.id === activeDailyId ? " active" : ""}" type="button" data-action="show-daily-insight" data-id="${escapeHtml(item.id)}" aria-pressed="${item.id === activeDailyId}">
-        <span class="daily-archive-meta">${index === 0 ? '<i>MỚI NHẤT</i>' : ""}<time datetime="${escapeHtml(item.date)}">${date(item.date)}</time></span>
+        <span class="daily-archive-meta">${index === 0 ? (item.date < source.meta.updated ? '<i>CHỜ BẢN MỚI</i>' : '<i>MỚI NHẤT</i>') : ""}<time datetime="${escapeHtml(item.date)}">${date(item.date)}</time></span>
         <strong>${escapeHtml(dailyHeadlineTitle(item))}</strong>
         <small>${escapeHtml(item.sentimentLabel)}</small>
       </button>`).join("");
@@ -353,6 +353,7 @@ import {
     const regimeTone = dailyRegimeTone(entry);
 
     refs.dailyInsight.innerHTML = `
+      ${entry === dailyEntries[0] && entry.date < source.meta.updated ? `<p role="status">Nhận định ngày ${date(entry.date)}. Giá đã cập nhật đến ${date(source.meta.updated)}. Đang chờ bản nhận định cùng phiên.</p>` : ""}
       <header class="daily-insight-header daily-decision-brief">
         <div class="daily-brief-topline">
           <div class="daily-insight-meta">

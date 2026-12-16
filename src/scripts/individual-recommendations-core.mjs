@@ -81,7 +81,7 @@ export const buildIndividualRows=(config,source,nt2Snapshot,exitState={schemaVer
       close,priceDate,changePct:fresh?quote.changePct:null,deltaPct,relation,fresh,
       source:close!==null?quote.priceSource:null,
       sourceSecondary:close!==null?quote.priceSourceSecondary:null,
-      valuationStatus:entry.ticker==="NT2"?"not-covered":quote?.action?.eligibility||"unknown",
+      valuationStatus:dataByTicker.get(entry.ticker)?.action?.eligibility ?? (dataByTicker.has(entry.ticker) ? "unknown" : "not-covered"),
       exclusion
     };
   });

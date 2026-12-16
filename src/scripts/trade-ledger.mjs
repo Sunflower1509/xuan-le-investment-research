@@ -74,7 +74,7 @@ export const projectTradeLedger = (ledger, coverage = []) => {
         return;
       }
       const trigger = parseActionTrigger(event);
-      if (!event.ticker || !trigger || !validIsoDate(event.zoneBasisDate)) {
+      if (!event.ticker || !trigger || !validIsoDate(event.zoneBasisDate) || event.zoneBasisDate > event.date) {
         issue(issues, event, "invalid_activation", "Sự kiện kích hoạt thiếu mã, ngày khóa hoặc điều kiện giá hợp lệ.");
         return;
       }
@@ -115,6 +115,10 @@ export const projectTradeLedger = (ledger, coverage = []) => {
     const position = positions.get(event.tradeId);
     if (!position) {
       issue(issues, event, "missing_activation", "Sự kiện thoát không có sự kiện kích hoạt đứng trước.");
+      return;
+    }
+    if (event.ticker && event.ticker !== position.ticker) {
+      issue(issues, event, "exit_ticker_mismatch", "Mã thoát không trùng mã đã kích hoạt.");
       return;
     }
     if (position.remainingFraction <= 0) {
@@ -167,7 +171,7 @@ export const projectTradeLedger = (ledger, coverage = []) => {
     const quote = quoteByTicker.get(position.ticker);
     const quoteIsCurrent = finitePositive(quote?.close)
       && validIsoDate(quote?.priceDate)
-      && quote.priceDate >= position.activatedAt;
+      && quote.priceDate >= position.lastEventDate;
     const currentPrice = quoteIsCurrent ? quote.close : null;
     const unrealizedContributionPct = position.remainingFraction > 0 && currentPrice
       ? position.remainingFraction * ((currentPrice / position.activationPrice) - 1) * 100
@@ -178,7 +182,7 @@ export const projectTradeLedger = (ledger, coverage = []) => {
     const status = position.remainingFraction === 0
       ? "closed"
       : position.exitedFraction > 0 ? "partial" : "open";
-    const autoExitDecision = status === "closed"
+    const autoExitDecision = status === "closed" || !quoteIsCurrent
       ? null
       : evaluateAutomaticExit({ ...position, status }, quote);
     const monitoringState = status === "closed"

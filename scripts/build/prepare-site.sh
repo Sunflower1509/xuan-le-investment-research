@@ -57,11 +57,30 @@ if [[ ${#font_files[@]} -eq 0 ]]; then
 fi
 cp -a "${font_files[@]}" "$stage_dir/assets/fonts/"
 
+# Encode the portrait once for the staged site. Keep the original and fall back
+# to it if the optional encoder cannot be installed or the conversion fails.
+portrait="$stage_dir/assets/images/xuan-le-portrait-hero"
+encoder="$(mktemp -d)"
+if npm install --prefix "$encoder" --no-audit --no-fund --fetch-retries=1 --fetch-timeout=20000 sharp@0.34.5 >/dev/null &&
+   node -e 'const sharp=require(process.argv[1]+"/node_modules/sharp");
+     const name=process.argv[2];
+     sharp(name+".png").resize({height:1000,withoutEnlargement:true})
+       .webp({quality:88,alphaQuality:100,effort:5}).toFile(name+".webp")
+       .then(info=>console.log("Portrait WebP bytes",info.size))
+       .catch(e=>{console.error(e);process.exitCode=1})' "$encoder" "$portrait" &&
+   [[ -s "$portrait.webp" ]] && [[ "$(stat -c%s "$portrait.webp")" -lt "$(stat -c%s "$portrait.png")" ]]; then
+  sed -i 's/xuan-le-portrait-hero[.]png/xuan-le-portrait-hero.webp/g' "$stage_dir/assets/css/site.min.css"
+  sed -i '/xuan-le-portrait-hero[.]png/s/portrait-hero[.]png" type="image\/png"/portrait-hero.webp" type="image\/webp"/' "$stage_dir/index.html"
+else
+  echo "::warning::Using original PNG portrait"
+fi
+rm -rf -- "$encoder"
+
 # Fingerprint mutable production assets in the staged HTML so every deployment
 # gets a fresh URL without changing the site's public structure. This prevents
 # browsers/CDNs from reusing an older JS or CSS bundle after a successful deploy.
 js_fingerprint="$(sha256sum assets/js/site.min.js | awk '{print substr($1,1,12)}')"
-css_fingerprint="$(sha256sum assets/css/site.min.css | awk '{print substr($1,1,12)}')"
+css_fingerprint="$(sha256sum "$stage_dir/assets/css/site.min.css" | awk '{print substr($1,1,12)}')"
 
 sed -E -i \
   -e "s#assets/js/site\.min\.js(\?v=[^\"']*)?#assets/js/site.min.js?v=${js_fingerprint}#g" \

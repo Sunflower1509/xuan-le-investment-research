@@ -286,8 +286,12 @@ const isoDateInVietnam = (date = new Date()) => {
   return `${value.year}-${value.month}-${value.day}`;
 };
 
-const validIsoDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value || "");
-const finite = (value) => Number.isFinite(Number(value)) ? Number(value) : null;
+const validIsoDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value || "")
+  && Number.isFinite(Date.parse(value+"T00:00:00Z"))
+  && new Date(value+"T00:00:00Z").toISOString().slice(0,10) === value;
+const finite = (value) => (typeof value === "number" || (typeof value === "string" && value.trim() !== ""))
+  && Number.isFinite(Number(value)) ? Number(value) : null;
+const validVolume = value => Number.isSafeInteger(value) && value >= 0;
 const normalizedPrice = (value) => {
   const parsed = finite(value);
   if (!(parsed > 0)) return null;
@@ -304,6 +308,7 @@ const stripHtml = (value) => String(value ?? "")
 
 const parseViNumber = (value) => {
   const text = stripHtml(value).replace(/\./g, "").replace(",", ".").replace(/[^0-9.+-]/g, "");
+  if (!/^[+-]?\d+(?:\.\d+)?$/.test(text)) return null;
   const parsed = Number(text);
   return Number.isFinite(parsed) ? parsed : null;
 };
@@ -357,7 +362,7 @@ export const parseVndirect = (payload, ticker, date) => {
   const rawClose = finite(row.close);
   const calculatedChangePct = rawClose !== null && reference ? (rawClose / reference - 1) * 100 : null;
   if (changePct === null) changePct = calculatedChangePct;
-  if (!(volume >= 0) || changePct === null) throw new Error("VNDIRECT incomplete row");
+  if (!validVolume(volume) || changePct === null) throw new Error("VNDIRECT incomplete row");
   if (calculatedChangePct !== null && Math.abs(changePct - calculatedChangePct) > 0.001) {
     throw new Error(`VNDIRECT changePct mismatch ${changePct} vs ${calculatedChangePct}`);
   }
@@ -380,14 +385,14 @@ export const parseCafeF = (html, date) => {
       + `[\\s\\S]*?<td[^>]*class=["']col3["'][^>]*>([^<]+)<\\/td>`,
     "i"
   );
-  const match = html.match(re);
+  const match = html.split(/<\/tr\s*>/i).map(row => row.match(re)).find(Boolean);
   if (!match) throw new Error("CafeF missing row");
   const closeRaw = parseViNumber(match[1]);
   const changeText = stripHtml(match[2]);
   const volumeRaw = parseViNumber(match[3]);
   const pctMatch = changeText.match(/\(([+-]?[\d.,]+)%\)/);
   const changePct = pctMatch ? parseViNumber(pctMatch[1]) : null;
-  if (!(closeRaw > 0) || !(volumeRaw >= 0) || changePct === null) throw new Error("CafeF incomplete row");
+  if (!(closeRaw > 0) || !validVolume(volumeRaw) || changePct === null) throw new Error("CafeF incomplete row");
   return {
     close: normalizedPrice(closeRaw),
     volume: Math.round(volumeRaw),
@@ -416,7 +421,7 @@ export const parseKbsDaily = (payload, date) => {
     close: normalizedPrice(row.c ?? row.close)
   }, "KBS");
   const volume = finite(row.v ?? row.volume);
-  if (!(volume >= 0)) throw new Error("KBS incomplete row");
+  if (!validVolume(volume)) throw new Error("KBS incomplete row");
   return { ...quote, volume: Math.round(volume) };
 };
 
@@ -683,13 +688,13 @@ const isHttpsUrl = (value) => {
 };
 
 export const isCoverageCurrent = (coverage, date) => Array.isArray(coverage)
-  && coverage.length > 0
+  && validIsoDate(date) && coverage.length > 0
   && coverage.every((item) => item?.priceDate === date
     && finite(item.close) > 0
     && item.changePct != null
     && finite(item.changePct) !== null
     && item.volume != null
-    && finite(item.volume) >= 0
+    && validVolume(finite(item.volume))
     && isHttpsUrl(item.priceSource)
     && isHttpsUrl(item.priceSourceSecondary));
 

@@ -46,27 +46,9 @@ jobs:
           const localToday = `${map.year}-${map.month}-${map.day}`;
           // Actions schedules may be delayed past midnight in Vietnam.
           // Always check the most recent *completed* trading session.
-          const holidays2026 = new Set([
-            '2026-01-01', '2026-01-02',
-            '2026-02-16', '2026-02-17', '2026-02-18', '2026-02-19', '2026-02-20',
-            '2026-04-27', '2026-04-30', '2026-05-01',
-            '2026-08-31', '2026-09-01', '2026-09-02',
-            // Ngày Văn hóa Việt Nam — HOSE thông báo 11/11/2026; https://vsdc.vn/vi/ad/202680
-            '2026-11-24'
-          ]);
-          const previousDay = (date) => {
-            const d = new Date(`${date}T12:00:00Z`);
-            d.setUTCDate(d.getUTCDate() - 1);
-            return d.toISOString().slice(0, 10);
-          };
-          const isTradingDay = (date) => {
-            const weekday = new Date(`${date}T12:00:00Z`).getUTCDay();
-            return weekday !== 0 && weekday !== 6 && !holidays2026.has(date);
-          };
+          import { isTradingDay, expectedTradingDate } from './qa/market-brief-watchdog.mjs';
           const localMinutes = Number(map.hour) * 60 + Number(map.minute);
-          let target = localToday;
-          if (localMinutes < (15 * 60 + 15)) target = previousDay(target);
-          while (!isTradingDay(target)) target = previousDay(target);
+          const target = expectedTradingDate(now);
           const marketOpen = isTradingDay(target);
           const afterClose = target < localToday || localMinutes >= (15 * 60 + 15);
           const code = fs.readFileSync('src/data/research-data.js', 'utf8');
