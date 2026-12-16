@@ -36,7 +36,31 @@
         "label": "Độ rộng VNDIRECT",
         "signal": "108 tăng / 192 giảm",
         "detail": "68 đứng giá; tỷ lệ tăng/giảm 0,5625.",
-        "tone": "negative"
+        "tone": "negative",
+        "signalParts": [
+          {
+            "text": "108 tăng",
+            "tone": "positive"
+          },
+          {
+            "text": " / ",
+            "tone": "neutral"
+          },
+          {
+            "text": "192 giảm",
+            "tone": "negative"
+          }
+        ],
+        "detailParts": [
+          {
+            "text": "68 đứng giá",
+            "tone": "neutral"
+          },
+          {
+            "text": "; tỷ lệ tăng/giảm 0,5625.",
+            "tone": "neutral"
+          }
+        ]
       }
     ],
     "actions": [
@@ -73,7 +97,21 @@
       "change": "68 đứng giá",
       "tone": "negative",
       "direction": "down",
-      "snapshotState": "breadth_negative"
+      "snapshotState": "breadth_negative",
+      "valueParts": [
+        {
+          "text": "108 tăng",
+          "tone": "positive"
+        },
+        {
+          "text": " / ",
+          "tone": "neutral"
+        },
+        {
+          "text": "192 giảm",
+          "tone": "negative"
+        }
+      ]
     },
     {
       "label": "KHỐI NGOẠI KHỚP LỆNH",
