@@ -8,12 +8,12 @@ permissions:
   contents: read
 jobs:
   measure:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
       SITE: https://sunflower1509.github.io/xuan-le-investment-research/
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Lighthouse mobile and desktop
@@ -24,8 +24,10 @@ jobs:
             if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
             npx lighthouse "$SITE" "${args[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path="$mode.json" --quiet
             node -e 'const r=require("./"+process.argv[1]+".json");console.log(process.argv[1],Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),Object.fromEntries(["largest-contentful-paint","cumulative-layout-shift","total-blocking-time","first-contentful-paint","speed-index"].map(k=>[k,r.audits[k].numericValue])))' "$mode"
+            node -e 'const a=require("./"+process.argv[1]+".json").audits;console.log("LCP element",a["largest-contentful-paint-element"]?.details?.items?.[0]?.node?.snippet);for(const i of a["network-requests"].details.items.sort((a,b)=>b.transferSize-a.transferSize).slice(0,6))console.log("Size",i.url.slice(-56),i.transferSize)' "$mode"
           done
       - name: Browser layout tests
+        if: always()
         run: |
           npx playwright install --with-deps webkit chromium
           node <<'JS'
@@ -42,6 +44,9 @@ jobs:
                 await p.locator('#research-search').fill('dau tu');
                 const result=await p.locator('[data-role=results-summary]').innerText();
                 const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+                await p.locator('#research-search').fill('');
+                await p.locator('[data-action="show-daily-insight"]').nth(1).click();
+                if(await p.locator('[data-action="show-daily-insight"]').nth(1).getAttribute('aria-pressed')!=='true')throw Error('archive');
                 console.log(device,{result,overflow,errors});
                 if(overflow>1||errors.length||!result.includes('mã cổ phiếu'))process.exitCode=1;
               }finally{await b.close()}
