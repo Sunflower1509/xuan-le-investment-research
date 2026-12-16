@@ -16,6 +16,22 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+      - name: Check availability of public CrUX field data
+        run: |
+          node <<'JS'
+          (async()=>{
+            for(const strategy of ["mobile","desktop"]){
+              const url=new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
+              url.searchParams.set("url",process.env.SITE);
+              url.searchParams.set("strategy",strategy);
+              try{
+                const r=await fetch(url,{signal:AbortSignal.timeout(65000)});
+                const data=await r.json();
+                console.log("FieldData",strategy,r.status,JSON.stringify(data.loadingExperience||data.error?.status||"No URL data"));
+              }catch(e){console.log("FieldData unavailable",e.message)}
+            }
+          })();
+          JS
       - name: Lighthouse mobile and desktop
         run: |
           npm install --no-save lighthouse@12.8.2 playwright@1.55.1
@@ -37,6 +53,17 @@ jobs:
               const b=await engine.launch();
               try{
                 const p=await b.newPage(devices[device]);
+                await p.addInitScript(()=>{
+                  window.lab={};
+                  for(const type of ['largest-contentful-paint','layout-shift','event']){
+                    if(!PerformanceObserver.supportedEntryTypes.includes(type))continue;
+                    new PerformanceObserver(list=>{for(const e of list.getEntries()){
+                      if(type==='largest-contentful-paint')window.lab.lcp=Math.round(e.startTime);
+                      if(type==='event'&&e.interactionId)window.lab.maxInteraction=Math.max(e.duration,window.lab.maxInteraction||0);
+                      if(type==='layout-shift'&&!e.hadRecentInput)window.lab.totalShift=(window.lab.totalShift||0)+e.value;
+                    }}).observe({type,buffered:true,durationThreshold:16});
+                  }
+                });
                 const errors=[];
                 p.on('pageerror',e=>errors.push(e.message));
                 await p.goto(process.env.SITE,{waitUntil:'domcontentloaded'});
@@ -47,8 +74,9 @@ jobs:
                 await p.locator('#research-search').fill('');
                 await p.locator('[data-action="show-daily-insight"]').nth(1).click();
                 if(await p.locator('[data-action="show-daily-insight"]').nth(1).getAttribute('aria-pressed')!=='true')throw Error('archive');
+                console.log("Lab timings",device,JSON.stringify(await p.evaluate(()=>window.lab)));
                 console.log(device,{result,overflow,errors});
-                if(overflow>1||errors.length||!result.includes('mã cổ phiếu'))process.exitCode=1;
+                if(overflow>1||errors.length||result.startsWith('0 ')||!result.includes('mã cổ phiếu'))process.exitCode=1;
               }finally{await b.close()}
             }
           })();
