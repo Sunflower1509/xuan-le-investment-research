@@ -1,0 +1,50 @@
+name: Public site performance and mobile checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/site-experience.yml']
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SITE: https://sunflower1509.github.io/xuan-le-investment-research/
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lighthouse mobile and desktop
+        run: |
+          npm install --no-save lighthouse@12.8.2 playwright@1.55.1
+          for mode in mobile desktop; do
+            args=()
+            if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+            npx lighthouse "$SITE" "${args[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path="$mode.json" --quiet
+            node -e 'const r=require("./"+process.argv[1]+".json");console.log(process.argv[1],Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),Object.fromEntries(["largest-contentful-paint","cumulative-layout-shift","total-blocking-time","first-contentful-paint","speed-index"].map(k=>[k,r.audits[k].numericValue])))' "$mode"
+          done
+      - name: Browser layout tests
+        run: |
+          npx playwright install --with-deps webkit chromium
+          node <<'JS'
+          const {devices,chromium,webkit}=require('playwright');
+          (async()=>{
+            for(const [engine,device] of [[webkit,'iPhone 13'],[chromium,'Pixel 5'],[webkit,'Desktop Safari']]){
+              const b=await engine.launch();
+              try{
+                const p=await b.newPage(devices[device]);
+                const errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                await p.goto(process.env.SITE,{waitUntil:'domcontentloaded'});
+                await p.locator('[data-tab=coverage]').click();
+                await p.locator('#research-search').fill('dau tu');
+                const result=await p.locator('[data-role=results-summary]').innerText();
+                const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+                console.log(device,{result,overflow,errors});
+                if(overflow>1||errors.length||!result.includes('mã cổ phiếu'))process.exitCode=1;
+              }finally{await b.close()}
+            }
+          })();
+          JS
