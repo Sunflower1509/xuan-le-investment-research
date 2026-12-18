@@ -1,3 +1,4 @@
+# Manual recovery request 2026-12-18: verify closing data and publish through the existing gate.
 # Manual recovery request 2026-12-10: invoke existing verified EOD workflow without schedule or verification changes.
 # Manual recovery request 2026-12-09: invoke existing verified EOD workflow without schedule or verification changes.
 # Manual recovery request 2026-12-08: run existing verified EOD workflow; no schedule or verification changes.
