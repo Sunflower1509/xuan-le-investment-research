@@ -16,6 +16,22 @@
       "deltaPct": -6.938775510204087,
       "severity": "stop-5",
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:VIX~date:2026-12-08&size=10"
+    },
+    {
+      "id": "individual-SHS-2026-12-21",
+      "kind": "midpoint-eod-stop",
+      "ticker": "SHS",
+      "date": "2026-12-21",
+      "policyVersion": "individual-eod-5-7-v1",
+      "zoneLow": 12000,
+      "zoneHigh": 12500,
+      "midpoint": 12250,
+      "stopFive": 11637.5,
+      "stopSeven": 11392.5,
+      "close": 11500,
+      "deltaPct": -6.122448979591832,
+      "severity": "stop-5",
+      "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:SHS~date:2026-12-21&size=10"
     }
   ]
 }
