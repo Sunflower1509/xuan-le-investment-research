@@ -32,6 +32,22 @@
       "deltaPct": -6.122448979591832,
       "severity": "stop-5",
       "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:SHS~date:2026-12-21&size=10"
+    },
+    {
+      "id": "individual-NT2-2026-12-24",
+      "kind": "midpoint-eod-stop",
+      "ticker": "NT2",
+      "date": "2026-12-24",
+      "policyVersion": "individual-eod-5-7-v1",
+      "zoneLow": 23000,
+      "zoneHigh": 23500,
+      "midpoint": 23250,
+      "stopFive": 22087.5,
+      "stopSeven": 21622.5,
+      "close": 21550,
+      "deltaPct": -7.311827956989248,
+      "severity": "critical-7",
+      "priceSource": "https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:NT2~date:2026-12-24&size=10"
     }
   ]
 }
